@@ -1,10 +1,10 @@
 # Design
 
-<!-- impeccable:design-schema 1 -->
+<!-- redesign-skill + portfolio lab -->
 
 ## World
 
-Operate-mode portfolio lab and criteria reference. Calm ink-on-paper educational UI with precise type, tabular data, and restrained teal accent. Reads as a reference reader plus an optional mock narrative — not an audit/compliance SaaS product and not a branded launch for the fictitious exam company. Ships light and dark themes that keep the same material language (paper, surface, hairline rules).
+Operate-mode portfolio lab and criteria reference. Flat neutral surfaces, Geist type, one muted teal accent, and a floating top nav with a collapsible browse panel. Reads as a reference reader plus an optional mock narrative — not an audit/compliance SaaS product. Light and dark themes share the same material language.
 
 ## Color
 
@@ -12,62 +12,67 @@ Operate-mode portfolio lab and criteria reference. Calm ink-on-paper educational
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#F3F5F7` | App background |
-| `--surface` | `#FFFFFF` | Panels, tables |
-| `--ink` | `#0B1220` | Primary text |
-| `--muted` | `#3D4656` | Secondary text (≥4.5:1 on paper/surface) |
-| `--line` | `#D5DBE3` | Borders, rules |
-| `--accent` | `#0E7490` | Links, active nav, focus |
-| `--accent-soft` | `#E0F2F7` | Active nav wash, chips |
-| `--ok` | `#047857` | Pass / operating effectively |
-| `--warn` | `#92400E` | Deviation / attention |
-| `--soon` | `#374151` | Coming soon badge text |
+| `--paper` | `#F5F5F5` | App background |
+| `--surface` | `#FFFFFF` | Panels, tables, nav glass base |
+| `--ink` | `#000000` | Primary text |
+| `--muted` | `#666666` | Secondary text |
+| `--line` | `#E5E5E5` | Borders, rules |
+| `--accent` | `#1A6B7A` | Links, active nav, focus (single accent, sat &lt; 80%) |
+| `--accent-soft` | `#E8F2F4` | Active wash |
+| `--ok` / `--warn` / `--soon` | muted status hues | Pass / deviation / soon only |
+
+Hero heading text gradient: `#000000` → `#666666` (text only).
 
 ### Dark
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#0B1220` | App background |
-| `--surface` | `#121A28` | Panels, tables |
-| `--ink` | `#E8EEF5` | Primary text |
-| `--muted` | `#A8B3C4` | Secondary text |
-| `--line` | `#2A3548` | Borders, rules |
-| `--accent` | `#5EEAD4` | Links, active nav, focus |
-| `--accent-soft` | `#16353A` | Active nav wash |
-| `--ok` | `#34D399` | Pass |
-| `--warn` | `#FBBF24` | Deviation |
-| `--soon` | `#D1D5DB` | Coming soon badge text |
+| `--paper` | `#000000` | App background |
+| `--surface` | `#181818` | Panels |
+| `--elevated` | `#1F1F1F` | Raised surfaces |
+| `--ink` | `#FFFFFF` | Primary text |
+| `--muted` | `#9B9B9B` | Secondary text |
+| `--line` | `#313131` | Borders |
+| `--accent` | `#5A9E94` | Links, active nav, focus |
+| `--accent-soft` | `#1F1F1F` | Active wash |
+| Ladder also available | `#272727` | Intermediate dark steps |
 
-Theme is selected via System / Light / Dark (persisted). Applied as `data-theme` on `<html>`. No purple gradients, no glow.
+Hero heading text gradient: `#FFFFFF` → `#9B9B9B` (text only). No background gradients. Subtle noise overlay on `body`.
+
+Theme via Appearance dropdown: System / Light / Dark (persisted as `data-theme`).
 
 ## Typography
 
-- **UI / titles / body:** Open Sans (widely used; one family for hierarchy via weight and size, not a display serif)
-- **Code / evidence / IDs:** IBM Plex Mono
-
-Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight positive tracking. Section titles ~1.125rem / 600. Avoid negative letter-spacing on titles. Body measure ~70ch in report prose. Tabular nums in tables.
+- **UI / titles / body:** Geist
+- **Code / evidence / IDs:** Geist Mono
+- No italics; weights through bold (700) only; Medium/Semibold for hierarchy
+- Tailwind type scale: 12/14/16/18/20/24/30/36…
+- Page titles use hero text gradient + slight negative tracking
+- Body measure ~65ch; shell max-width 1440px; hero copy max 680px
+- Sentence case labels (no all-caps kickers)
+- `text-wrap: balance` on headings, `pretty` on body; tabular nums in data UI
 
 ## Shape
 
-- Sidebar fixed 260px; content fluid
-- Radius 6px on interactive controls; tables mostly square; status chips 4px
-- Hairline borders (`1px solid var(--line)`); no multi-layer shadows
-- Cards only for control detail drawers and evidence panels
-- Overview metrics use a single segmented strip, not four separate cards
-- Lab chrome brands as **SOC 2 2027 Lab** — fictitious company names appear only inside the example examination content
+- Floating translucent top nav (blurred glass), sized to content, inset from edges
+- Collapsible full-height browse panel for deep routes (not a permanent left rail)
+- Radius: Tailwind steps (`4px` / `8px` / `12px`); nested inner = outer − gap when gap &lt; 32px
+- Spacing scale: 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96
+- Hairline borders; soft tinted shadows; criteria index uses asymmetric staggered cards
+- Criteria docs: reader surface, sentence-case series bands, criterion blocks, points-of-focus card grid, square jump chips
+- Lab chrome brands as **SOC 2 2027 Lab**
 
 ## Motion
 
-- Sidebar active indicator 180ms ease-out
-- Nav chevron rotate 180ms ease-out
-- Evidence dropdown expand 160ms ease-out
-- Prefer `prefers-reduced-motion: reduce`
+- Base curve `cubic-bezier(0.22, 1, 0.36, 1)`
+- Movement `500ms`; color/opacity `300ms`; scroll reveals ~700ms via IntersectionObserver
+- Press feedback `scale(0.98)`; menu panel slides; panel links stagger in
+- `prefers-reduced-motion: reduce` → fade/instant, no travel
 
 ## Components
 
-- Left rail with Criteria / Lab example / Mock report groups; independent collapsible sections with SVG chevrons; ancestors of the active route auto-expand
-- Criteria documents rendered like a cleaner exposure-draft reader (`doc` surface) with downloadable `.md` counterparts
-- Theme toggle in the sidebar footer (System → Light → Dark)
-- Status chips: Pass, Deviation, Coming soon, Not tested
-- Dense data tables for controls and Section 4
-- Evidence `<details>` / dropdown with mono artifact body
+- Phosphor icons (regular weight)
+- Appearance `<select>` (not sun/moon cycle)
+- Skip link, branded 404, footer with main paths
+- Status chips: Pass, Deviation, Coming soon, Not tested (demoted vs accent)
+- Evidence `<details>`; downloadable criteria `.md`
