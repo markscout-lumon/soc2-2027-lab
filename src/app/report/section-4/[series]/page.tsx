@@ -40,7 +40,7 @@ export default async function Section4SeriesPage({
           <section key={criterion.id} className="panel stack">
             <div>
               <div className="mono text-sm muted">{criterion.id}</div>
-              <h2 className="brand-serif" style={{ margin: "0.2rem 0 0.35rem", fontSize: "1.35rem" }}>
+              <h2 className="section-title" style={{ margin: "0.2rem 0 0.35rem", fontSize: "1.35rem" }}>
                 {criterion.title}
               </h2>
               <p className="muted" style={{ margin: 0 }}>

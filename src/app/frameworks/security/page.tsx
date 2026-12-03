@@ -10,7 +10,7 @@ export default function SecurityFrameworkPage() {
     <div className="stack">
       <PageHeader
         title="Security · proposed 2027 common criteria"
-        description="CC1–CC8 coverage for the praeparo Type 2 examination narrative."
+        description="CC1–CC8 coverage for the example Type 2 examination narrative."
       />
       <p className="muted text-sm panel">{disclaimer}</p>
       {series.map((s) => {
@@ -18,7 +18,7 @@ export default function SecurityFrameworkPage() {
         return (
           <section key={s} className="panel stack-sm">
             <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-              <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+              <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
                 {s}
               </h2>
               <Link href={`/report/section-4/${s}`} className="text-sm">

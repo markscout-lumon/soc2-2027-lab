@@ -10,7 +10,7 @@ export default function IntegrationsPage() {
     <div className="stack">
       <PageHeader
         title="Integrations"
-        description="Systems the praeparo agent reaches for evidence and change workflows."
+        description="Systems the example GRC agent reaches for evidence and change workflows."
       />
       <table className="data-table">
         <thead>
@@ -38,7 +38,7 @@ export default function IntegrationsPage() {
       </table>
 
       <section className="panel stack-sm">
-        <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+        <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
           Architecture snapshot
         </h2>
         <p style={{ margin: 0 }}>{company.architecture.summary}</p>

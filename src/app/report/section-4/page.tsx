@@ -18,7 +18,7 @@ export default function Section4IndexPage() {
       </article>
 
       <section className="panel stack-sm">
-        <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+        <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
           Browse by series
         </h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -31,7 +31,7 @@ export default function Section4IndexPage() {
       </section>
 
       <section className="panel stack-sm">
-        <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+        <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
           Control testing summary
         </h2>
         <table className="data-table">

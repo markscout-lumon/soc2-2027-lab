@@ -4,7 +4,7 @@
 
 ## World
 
-Operate-mode portfolio lab. Calm ink-on-paper compliance product with precise type, tabular data, and restrained teal accent. Feels like a real GRC console that happens to live in a portfolio — not a SaaS marketing page. Ships light and dark themes that keep the same material language (paper, surface, hairline rules) rather than a neon “dark mode costume.”
+Operate-mode portfolio lab. Calm ink-on-paper compliance product with precise type, tabular data, and restrained teal accent. Feels like a real GRC console that happens to live in a portfolio — not a SaaS marketing page and not a branded product launch for the fictitious exam company. Ships light and dark themes that keep the same material language (paper, surface, hairline rules).
 
 ## Color
 
@@ -42,11 +42,10 @@ Theme is selected via System / Light / Dark (persisted). Applied as `data-theme`
 
 ## Typography
 
-- **Display / brand:** Instrument Serif
-- **UI / body:** Source Sans 3
+- **UI / titles / body:** Open Sans (widely used; one family for hierarchy via weight and size, not a display serif)
 - **Code / evidence / IDs:** IBM Plex Mono
 
-Scale: 12 / 14 / 16 / 20 / 28 / 40. Body measure ~70ch in report prose. Tabular nums in tables.
+Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight positive tracking. Section titles ~1.125rem / 600. Avoid negative letter-spacing on titles. Body measure ~70ch in report prose. Tabular nums in tables.
 
 ## Shape
 
@@ -55,6 +54,7 @@ Scale: 12 / 14 / 16 / 20 / 28 / 40. Body measure ~70ch in report prose. Tabular 
 - Hairline borders (`1px solid var(--line)`); no multi-layer shadows
 - Cards only for control detail drawers and evidence panels
 - Overview metrics use a single segmented strip, not four separate cards
+- Lab chrome brands as **SOC 2 2027 Lab** — fictitious company names appear only inside the example examination content
 
 ## Motion
 

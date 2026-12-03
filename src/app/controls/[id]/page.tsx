@@ -75,7 +75,7 @@ export default async function ControlDetailPage({
           return (
             <section key={idx} className="panel stack">
               <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-                <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.35rem" }}>
+                <h2 className="section-title" style={{ margin: 0, fontSize: "1.35rem" }}>
                   Auditor test
                 </h2>
                 <StatusBadge

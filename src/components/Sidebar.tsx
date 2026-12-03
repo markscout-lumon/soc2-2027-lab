@@ -176,8 +176,8 @@ export function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-brand">
         <Link href="/">
-          <span className="brand-serif">praeparo</span>
-          <span className="brand-sub">SOC 2 2027 Lab</span>
+          <span className="brand-name">SOC 2 2027 Lab</span>
+          <span className="brand-sub">Example examination · proposed 2027 TSC</span>
         </Link>
       </div>
       <nav aria-label="Lab sections" className="sidebar-nav">

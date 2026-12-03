@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js App Router, TypeScript, Tailwind CSS v4. Content lives in YAML under `content/`. Deployed as a static export to Cloudflare Pages.
+Next.js App Router, TypeScript, Tailwind CSS v4. Content lives in YAML under `content/`. Deployed as a static export to Cloudflare Pages / Workers.
 
 ## Users
 
@@ -16,9 +16,9 @@ GRC engineers, IT auditors, and hiring managers reviewing Mark Janowski’s port
 
 ## Product Purpose
 
-Interactive lab showcase for fictitious company **praeparo**: an internal GRC engineering agent that scopes systems, pulls evidence via API/MCP (AWS, GitHub, Okta), drafts Rego/policy-as-code pull requests, and waits for human approval before merge.
+Interactive **SOC 2 2027 Lab**: a compliance console and dense mock SOC 2 Type 2 report. A fictitious company (currently **praeparo** in the content YAML) is used only as the examination example — this lab is not a product brand or marketing site for that company.
 
-Success means a visitor can browse a compliance platform and a dense mock SOC 2 report (cover + sections 1–5), open evidence for fully evidenced controls, and understand the 2027 Security common criteria mapping — without mistaking the lab for a real attestation.
+Success means a visitor can browse a compliance platform and a mock SOC 2 report (cover + sections 1–5), open evidence for fully evidenced controls, and understand the 2027 Security common criteria mapping — without mistaking the lab for a real attestation or a shipping SaaS product.
 
 ## Positioning
 
@@ -40,10 +40,12 @@ Portfolio operate/read hybrid: denser and closer to a real GRC product than a ma
 - Fictitious company and mock examination — not a real SOC 2 report
 - Criterion identifiers follow secondary summaries of the AICPA October 2026 exposure draft; may need refresh when final criteria ship
 - Linked from markjanowski.dev via dedicated nav item **SOC 2 2027 Lab**
+- Product chrome brands the lab, not the example company
 
 ## Terminology
 
-- **praeparo** — fictitious product company in the lab
+- **SOC 2 2027 Lab** — this portfolio showcase (UI chrome, titles, nav)
+- **praeparo** — fictitious company used inside the example examination content only
 - **Fully evidenced control** — control with auditor test, evidence artifacts, and conclusion
 - **Coming soon** — Availability, Confidentiality, AIUC-1 placeholders
 

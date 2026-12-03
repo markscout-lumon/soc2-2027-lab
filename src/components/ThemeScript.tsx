@@ -12,7 +12,7 @@ export function ThemeScript() {
     inserted.current = true;
     return (
       <script
-        id="praeparo-theme-init"
+        id="soc2-lab-theme-init"
         dangerouslySetInnerHTML={{ __html: themeInitScript }}
       />
     );

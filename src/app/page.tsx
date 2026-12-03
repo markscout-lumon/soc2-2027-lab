@@ -12,7 +12,7 @@ export default function OverviewPage() {
     <div className="stack">
       <PageHeader
         title="Compliance overview"
-        description={`${company.name} — ${company.product}`}
+        description={`Example company (${company.legalName}): ${company.product}`}
       />
 
       <dl className="metric-strip">
