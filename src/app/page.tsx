@@ -15,31 +15,29 @@ export default function OverviewPage() {
         description={`${company.name} — ${company.product}`}
       />
 
-      <div className="stat-row">
-        <div className="stat">
-          <div className="stat-value">{stats.controlCount}</div>
-          <div className="stat-label">Controls in library</div>
+      <dl className="metric-strip">
+        <div>
+          <dt>Controls in library</dt>
+          <dd>{stats.controlCount}</dd>
         </div>
-        <div className="stat">
-          <div className="stat-value">
+        <div>
+          <dt>2027 CC covered</dt>
+          <dd>
             {stats.criteriaCovered}/{stats.criterionCount}
-          </div>
-          <div className="stat-label">2027 CC covered</div>
+          </dd>
         </div>
-        <div className="stat">
-          <div className="stat-value">{stats.evidencedCount}</div>
-          <div className="stat-label">Fully evidenced</div>
+        <div>
+          <dt>Fully evidenced</dt>
+          <dd>{stats.evidencedCount}</dd>
         </div>
-        <div className="stat">
-          <div className="stat-value">{stats.deviationCount}</div>
-          <div className="stat-label">Deviations noted</div>
+        <div>
+          <dt>Deviations noted</dt>
+          <dd>{stats.deviationCount}</dd>
         </div>
-      </div>
+      </dl>
 
-      <section className="panel stack-sm">
-        <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.35rem" }}>
-          Examination
-        </h2>
+      <section className="stack-sm">
+        <h2 className="section-title">Examination</h2>
         <dl className="meta-grid">
           <div>
             <dt>Type</dt>
@@ -75,11 +73,9 @@ export default function OverviewPage() {
         </p>
       </section>
 
-      <section className="panel stack-sm">
-        <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-          <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.35rem" }}>
-            Recent agent activity
-          </h2>
+      <section className="stack-sm">
+        <div className="section-head">
+          <h2 className="section-title">Recent agent activity</h2>
           <Link href="/agent" className="text-sm">
             View all
           </Link>
@@ -104,7 +100,12 @@ export default function OverviewPage() {
                 </td>
                 <td>
                   {(e.relatedControlIds ?? []).map((id) => (
-                    <Link key={id} href={`/controls/${id}`} className="mono text-sm" style={{ marginRight: "0.5rem" }}>
+                    <Link
+                      key={id}
+                      href={`/controls/${id}`}
+                      className="mono text-sm"
+                      style={{ marginRight: "0.5rem" }}
+                    >
                       {id}
                     </Link>
                   ))}
@@ -115,10 +116,8 @@ export default function OverviewPage() {
         </table>
       </section>
 
-      <section className="panel stack-sm">
-        <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.35rem" }}>
-          Framework status
-        </h2>
+      <section className="stack-sm">
+        <h2 className="section-title">Framework status</h2>
         <table className="data-table">
           <thead>
             <tr>

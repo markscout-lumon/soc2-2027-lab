@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
+import { ThemeScript } from "@/components/ThemeScript";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -37,9 +38,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${sourceSans.variable} ${instrument.variable} ${ibmPlex.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <ThemeScript />
         <AppShell>{children}</AppShell>
       </body>
     </html>
