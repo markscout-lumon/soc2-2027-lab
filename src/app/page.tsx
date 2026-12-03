@@ -11,8 +11,8 @@ export default function OverviewPage() {
   return (
     <div className="stack">
       <PageHeader
-        title="Compliance overview"
-        description={`Example company (${company.legalName}): ${company.product}`}
+        title="Lab overview"
+        description={`Example narrative only — not an audit platform. Fictitious company (${company.legalName}): ${company.product}`}
       />
 
       <dl className="metric-strip">
@@ -67,9 +67,10 @@ export default function OverviewPage() {
           </div>
         </dl>
         <p className="muted text-sm" style={{ margin: 0 }}>
-          Open the{" "}
-          <Link href="/report/cover">mock SOC 2 report</Link> or browse the{" "}
-          <Link href="/controls">control library</Link>.
+          Start with the{" "}
+          <Link href="/criteria">proposed 2027 criteria</Link>, open the{" "}
+          <Link href="/report/cover">mock SOC 2 report</Link>, or browse the{" "}
+          <Link href="/controls">example control library</Link>.
         </p>
       </section>
 

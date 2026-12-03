@@ -10,7 +10,7 @@ export default function IntegrationsPage() {
     <div className="stack">
       <PageHeader
         title="Integrations"
-        description="Systems the example GRC agent reaches for evidence and change workflows."
+        description="Systems the example lab agent reaches for evidence and change workflows."
       />
       <table className="data-table">
         <thead>

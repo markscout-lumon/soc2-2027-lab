@@ -11,7 +11,7 @@ export default function AvailabilitySoonPage() {
       <div className="coming-soon">
         <StatusBadge value="soon" label="Coming soon" />
         <p style={{ margin: 0, maxWidth: "55ch" }}>
-          Availability criteria and controls are intentionally deferred. The platform
+          Availability criteria and controls are intentionally deferred. The lab nav
           structure is ready so this page can grow into a full A1 series mapping later
           without redesigning navigation.
         </p>

@@ -1,90 +1,156 @@
 framework: soc2-2027-proposed
 category: Security
 disclaimer: >-
-  Criterion identifiers and short titles follow secondary summaries of the
-  AICPA Assurance Services Executive Committee exposure draft dated October
-  2026. This lab is not an official AICPA publication. Labels may change when
-  the criteria are finalized. Comments on the draft were due January 15, 2027;
-  if issued as final, the criteria would apply to engagements beginning on or
-  after December 31, 2027, with early adoption permitted.
+  Criterion identifiers and titles follow the AICPA Assurance Services Executive
+  Committee exposure draft dated October 27, 2026 (Proposed 2027 SOC 2 Trust
+  Services Criteria). This lab is not an official AICPA publication. Labels may
+  change when the criteria are finalized. Comments on the draft were due January
+  15, 2027; if issued as final, the criteria would apply to engagements beginning
+  on or after December 31, 2027, with early adoption permitted.
 criteria:
   - id: CC1.1
     series: CC1
     title: Integrity and Ethical Values
-    summary: Commitment to integrity and ethical values across the entity.
+    summary: >-
+      The entity demonstrates integrity and ethical values to support internal
+      controls of the system by establishing, communicating, and implementing
+      standards of conduct to meet its system objectives.
   - id: CC1.2
     series: CC1
     title: Commitment to Competence
-    summary: Board and management establish competence expectations and accountability.
+    summary: >-
+      The entity establishes hiring, onboarding, and continuing education
+      processes for individuals who support the system to help them demonstrate
+      and maintain the required relevant competencies to fulfill assigned
+      responsibilities to meet its system objectives.
   - id: CC2.1
     series: CC2
     title: System Documentation
-    summary: The system and its boundaries are documented for users of the report.
+    summary: >-
+      The entity establishes and maintains documented policies, defined system
+      components, and identified data relevant to the system to support the
+      design and operation of internal controls to meet its system objectives.
   - id: CC2.2
     series: CC2
-    title: Communication of Policies, Components, and Responsibilities
-    summary: Policies and responsibilities are communicated to personnel.
+    title: Communication of Policies, System Components, and Responsibilities
+    summary: >-
+      The entity communicates documented policies, system components, data
+      relevance, and role-based responsibilities to appropriate internal and
+      external parties to ensure understanding and effective execution of
+      internal controls to meet its system objectives.
   - id: CC3.1
     series: CC3
     title: Establish and Structure the Risk Management Program
-    summary: Risk management program structure, ownership, and scope.
+    summary: >-
+      The entity establishes and maintains a risk management program that
+      considers its scope, system objectives, and risk tolerance.
   - id: CC3.2
     series: CC3
     title: Execute the Risk Management Program
-    summary: Risks are identified, analyzed, and responded to.
+    summary: >-
+      The entity operationalizes the risk management program by identifying,
+      assessing, and categorizing threats; selecting and implementing risk
+      response strategies; and documenting and maintaining risk treatment plans
+      to meet its system objectives.
   - id: CC3.3
     series: CC3
     title: Monitor and Improve the Risk Management Program
-    summary: The risk program is monitored and improved over time.
+    summary: >-
+      The entity monitors the effectiveness of the risk management program and
+      its controls, using internal and external performance data and feedback to
+      continuously improve performance to meet its system objectives.
   - id: CC4.1
     series: CC4
     title: Monitoring and Communication of Deficiencies
-    summary: Control deficiencies are identified, evaluated, and communicated.
+    summary: >-
+      The entity monitors the effectiveness of internal controls, communicates
+      deficiencies to management and those charged with governance, and takes
+      timely corrective actions to meet its system objectives.
   - id: CC5.1
     series: CC5
     title: Logical Access Over System Resources
-    summary: Logical access to system resources is authorized, provisioned, and reviewed.
+    summary: >-
+      The entity implements controls over logical access to relevant system
+      technology layers including software and infrastructure to help ensure
+      access is authorized prior to granting, reviewed, appropriately segregated,
+      and removed when no longer authorized to meet its system objectives.
   - id: CC5.2
     series: CC5
     title: Data Center and Facility Management
-    summary: Physical facilities supporting the system are managed (as applicable).
+    summary: >-
+      The entity restricts and monitors physical access to datacenters and
+      facilities containing protected information assets to authorized personnel
+      to meet its system objectives.
   - id: CC5.3
     series: CC5
     title: Management of Information Technology Devices and Software
-    summary: Devices and software in the system boundary are inventoried and managed.
+    summary: >-
+      The entity implements controls to identify, monitor, and protect information
+      technology devices from unauthorized access and prevent or detect the
+      introduction of unauthorized or malicious software to meet its system
+      objectives.
   - id: CC5.4
     series: CC5
     title: Network Integrity and Boundary Protection
-    summary: Network boundaries and integrity protections are implemented.
+    summary: >-
+      The entity implements perimeter and network defense controls to prevent and
+      detect unauthorized access to networks and loss of data to meet its system
+      objectives.
   - id: CC5.5
     series: CC5
     title: Encryption of Data
-    summary: Data is encrypted in transit and at rest with managed keys.
+    summary: >-
+      The entity implements controls to encrypt sensitive data during transmission
+      and while at rest and to protect cryptographic keys to meet its system
+      objectives.
   - id: CC5.6
     series: CC5
     title: Vulnerability Identification and Management
-    summary: Vulnerabilities are identified, prioritized, and remediated.
+    summary: >-
+      The entity implements controls to detect and remediate vulnerabilities in a
+      timely manner in accordance with its vulnerability management program to
+      meet its system objectives.
   - id: CC6.1
     series: CC6
     title: Monitoring and Operation of System Components
-    summary: System components are monitored and operated to meet objectives.
+    summary: >-
+      The entity monitors system components and the operation of those components
+      for anomalies indicative of system events and determines whether they could
+      or have resulted in an incident and failure of the entity to meet its system
+      objectives.
   - id: CC6.2
     series: CC6
     title: Incident Response Programs
-    summary: Security incidents are detected, responded to, and recovered from.
+    summary: >-
+      The entity responds to identified system and security incidents by executing
+      a defined incident-response program to understand, contain, remediate, and
+      communicate incidents, as necessary to meet its system objectives.
   - id: CC7.1
     series: CC7
-    title: Infrastructure Development and Change Management
-    summary: Infrastructure changes are authorized, tested, and approved.
+    title: Infrastructure Development & Change Management
+    summary: >-
+      The entity authorizes, configures, documents, tests, approves, and
+      implements changes to operating system software and server, storage,
+      network, and endpoint infrastructure and ensures only authorized, tested,
+      and approved changes are implemented to meet its system objectives.
   - id: CC7.2
     series: CC7
-    title: Acquired Software Development and Change Management
-    summary: Acquired software and models are evaluated before use and update.
+    title: Acquired Software Development & Change Management
+    summary: >-
+      The entity authorizes, configures, documents, tests, approves, and
+      implements changes to acquired software and ensures only authorized, tested,
+      and approved changes are implemented to meet its system objectives.
   - id: CC7.3
     series: CC7
-    title: Internally Developed Software Development and Change Management
-    summary: Internally developed software changes follow review and testing.
+    title: Internally Developed Software Development & Change Management
+    summary: >-
+      The entity authorizes, designs, develops, configures, documents, tests,
+      approves, and implements changes to internally developed applications and
+      ensures only authorized, tested, and approved changes are implemented to
+      meet its system objectives.
   - id: CC8.1
     series: CC8
     title: Vendor Management
-    summary: Vendors and subservice organizations are inventoried, evaluated, and monitored.
+    summary: >-
+      The entity assesses and manages risks associated with vendors and business
+      partners to meet its system objectives.

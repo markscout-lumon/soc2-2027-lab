@@ -7,7 +7,10 @@ import { NAV, type NavItem } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  // Section indexes should not stay active for every nested sibling route.
+  if (href === "/" || href === "/criteria" || href === "/criteria/changes") {
+    return pathname === href;
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -186,7 +189,8 @@ export function Sidebar() {
       <div className="sidebar-foot">
         <ThemeToggle />
         <p className="muted text-sm" style={{ margin: "0.65rem 0 0" }}>
-          Mock examination · Proposed 2027 TSC · Not a real attestation
+          Educational lab · Proposed 2027 TSC · Not an audit platform · Not a real
+          attestation
         </p>
       </div>
     </aside>

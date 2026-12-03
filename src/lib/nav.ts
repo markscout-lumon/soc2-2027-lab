@@ -7,8 +7,25 @@ export type NavItem = {
 
 export const NAV: NavItem[] = [
   {
-    href: "/platform",
-    label: "Platform",
+    href: "/criteria",
+    label: "Criteria",
+    children: [
+      { href: "/criteria", label: "Overview" },
+      { href: "/criteria/trust-services", label: "Trust Services (2027)" },
+      { href: "/criteria/description", label: "Description Criteria" },
+      {
+        href: "/criteria/changes",
+        label: "Changes from 2017",
+        children: [
+          { href: "/criteria/changes/trust-services", label: "TSC vs 2017" },
+          { href: "/criteria/changes/description", label: "DC vs 2017" },
+        ],
+      },
+    ],
+  },
+  {
+    href: "/lab",
+    label: "Lab example",
     children: [
       { href: "/", label: "Overview" },
       { href: "/controls", label: "Controls" },
@@ -34,7 +51,7 @@ export const NAV: NavItem[] = [
   },
   {
     href: "/report",
-    label: "Report",
+    label: "Mock report",
     children: [
       { href: "/report/cover", label: "Cover" },
       { href: "/report/section-1", label: "Section 1 — Opinion" },

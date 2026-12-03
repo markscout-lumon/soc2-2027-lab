@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · SOC 2 2027 Lab",
   },
   description:
-    "Interactive portfolio lab: Drata/Vanta-style GRC platform and mock SOC 2 Type 2 report on the proposed 2027 Trust Services Criteria (Security). Uses a fictitious company as the examination example.",
+    "Educational portfolio lab for the proposed 2027 SOC 2 Trust Services Criteria and Description Criteria, with downloadable markdown, 2017→2027 change notes, and a clearly labeled mock report example. Not an audit or compliance platform.",
 };
 
 export default function RootLayout({
