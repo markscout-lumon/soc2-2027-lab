@@ -12,7 +12,7 @@ Next.js App Router, TypeScript, Tailwind CSS v4. Content lives in YAML/Markdown 
 
 ## Users
 
-GRC engineers, IT auditors, and hiring managers reviewing Mark Janowski’s portfolio. They want a readable reference to the **proposed 2027 Trust Services Criteria** and **Description Criteria**, clear notes on what changed from 2017, downloadable markdown for agents, and an optional mock report narrative — without mistaking the site for software that runs audits.
+GRC engineers, IT auditors, and hiring managers reviewing Mark Janowski’s portfolio. They want clear lists of the **proposed 2027 Trust Services Criteria**, notes on what changed from 2017 (including how firms frame the differences), and an optional mock report narrative — without mistaking the site for software that runs audits, and without hosting full AICPA draft text.
 
 ## Product Purpose
 
@@ -20,40 +20,34 @@ GRC engineers, IT auditors, and hiring managers reviewing Mark Janowski’s port
 
 Primary jobs:
 
-1. Present the AICPA exposure-draft Trust Services Criteria (Security common criteria) and Description Criteria in a clean web layout
-2. Publish downloadable `.md` files of those extracts for agents and offline reading
-3. Summarize big differences vs the 2017 editions using the redlined drafts
-4. Optionally illustrate the criteria with a fictitious-company mock Type 2 narrative
+1. List proposed 2027 Trust Services Criteria by category (Security, Availability, Confidentiality, Processing Integrity, Privacy) using identifiers and short titles only
+2. Explain what points of focus are without reproducing them
+3. Summarize major differences vs the 2017 editions, guided by public audit-firm commentary plus a lab opinion
+4. Optionally illustrate Security with a fictitious-company mock Type 2 narrative
 
-Success means a visitor can study the proposed criteria, download machine-friendly markdown, understand major 2017→2027 shifts, and browse the labeled mock example without thinking this ships attestations or replaces auditor tools.
+Success means a visitor can browse criteria lists, understand major 2017→2027 shifts, and open the labeled mock example without thinking this ships attestations or replaces auditor tools.
 
 ## Positioning
 
-Portfolio operate/read hybrid: denser than a blog post, closer to a reference reader than a product UI. Labeled throughout as a lab on the **proposed** 2027 TSC (not final).
+Portfolio operate/read hybrid: denser than a blog post, closer to a reference index than a product UI. Labeled throughout as a lab on the **proposed** 2027 TSC (not final).
 
 ## Capabilities
 
-- Criteria reference: Trust Services (CC1–CC8), Description Criteria (DC1–DC9)
-- Change notes from redlined 2017→2027 editions
-- Downloadable markdown under `/downloads/`
-- Lab example library (controls, evidence, policies, agent log) for the fictitious company
+- Criteria lists for all five Trust Services Categories
+- Change notes with firm takeaways (Baker Tilly, HBK, Crowe, Deloitte Tohmatsu public write-ups)
+- Lab example library (controls, evidence, policies) for the fictitious company
 - Mock Type 2 report (cover + sections 1–5)
 
 ## Constraints
 
 - Security category emphasized for live lab content
 - Fictitious company and mock examination — not a real SOC 2 report
-- Exposure-draft text reproduced only for reviewing/analyzing/discussing the draft, with AICPA attribution; not for sale; not an official AICPA publication
+- Does **not** republish AICPA draft criterion statements, points of focus, or Description Criteria
 - Linked from markjanowski.dev via **SOC 2 2027 Lab**
 - Product chrome brands the lab, not the example company
 
 ## Terminology
 
-- **SOC 2 2027 Lab** — this educational showcase
-- **praeparo** — fictitious company used only inside the example examination content
-- **Fully evidenced control** — control with auditor-style test, evidence artifacts, and conclusion in the mock narrative
-- **Coming soon** — Availability, Confidentiality, AIUC-1 placeholders in the lab example
-
-## Accessibility
-
-Keyboard-navigable left rail and evidence controls; body text contrast ≥ 4.5:1; focus rings visible.
+- **Lab** / **SOC 2 2027 Lab** — this portfolio site
+- **Proposed 2027 TSC** — AICPA exposure draft (not final)
+- **Mock report** — teaching narrative only

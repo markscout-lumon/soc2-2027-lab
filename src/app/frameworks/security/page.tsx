@@ -39,10 +39,7 @@ export default function SecurityFrameworkPage() {
                   return (
                     <tr key={c.id}>
                       <td className="mono">{c.id}</td>
-                      <td>
-                        <div>{c.title}</div>
-                        <div className="muted text-sm">{c.summary}</div>
-                      </td>
+                      <td>{c.title}</td>
                       <td>
                         {mapped.length === 0 ? (
                           <span className="muted text-sm">—</span>

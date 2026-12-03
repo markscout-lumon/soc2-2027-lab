@@ -2,21 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import {
-  AgentEventSchema,
   CompanySchema,
   ControlSchema,
   CriteriaFileSchema,
   EvidenceSchema,
-  IntegrationSchema,
   PolicyMetaSchema,
   RegoMetaSchema,
   ReportSectionSchema,
-  type AgentEvent,
   type Company,
   type Control,
+  type CriteriaCategory,
+  type CriteriaFile,
   type Criterion,
   type Evidence,
-  type Integration,
   type PolicyMeta,
   type RegoMeta,
   type ReportSection,
@@ -41,11 +39,57 @@ export function getCompany(): Company {
   return CompanySchema.parse(readYamlFile(path.join(ROOT, "company.yaml")));
 }
 
-export function getCriteria(): { disclaimer: string; criteria: Criterion[] } {
-  const data = CriteriaFileSchema.parse(
+export function getCriteriaFile(): CriteriaFile {
+  return CriteriaFileSchema.parse(
     readYamlFile(path.join(ROOT, "criteria", "soc2-2027.yaml")),
   );
-  return { disclaimer: data.disclaimer, criteria: data.criteria };
+}
+
+export function getCriteriaCategories(): CriteriaCategory[] {
+  return getCriteriaFile().categories;
+}
+
+export function getCriteriaCategory(id: string): CriteriaCategory | undefined {
+  return getCriteriaCategories().find((category) => category.id === id);
+}
+
+/** Flattened criteria for mappings and lab stats (Security CC by default). */
+export function getCriteria(options?: {
+  categoryId?: string;
+}): { disclaimer: string; criteria: Criterion[] } {
+  const data = getCriteriaFile();
+  const categories = options?.categoryId
+    ? data.categories.filter((category) => category.id === options.categoryId)
+    : data.categories.filter((category) => category.id === "security");
+  const criteria: Criterion[] = categories.flatMap((category) =>
+    category.series.flatMap((series) =>
+      series.criteria.map((criterion) => ({
+        id: criterion.id,
+        title: criterion.title,
+        series: series.id,
+        seriesTitle: series.title,
+        categoryId: category.id,
+        categoryLabel: category.label,
+      })),
+    ),
+  );
+  return { disclaimer: data.disclaimer, criteria };
+}
+
+export function getAllCriteria(): Criterion[] {
+  const data = getCriteriaFile();
+  return data.categories.flatMap((category) =>
+    category.series.flatMap((series) =>
+      series.criteria.map((criterion) => ({
+        id: criterion.id,
+        title: criterion.title,
+        series: series.id,
+        seriesTitle: series.title,
+        categoryId: category.id,
+        categoryLabel: category.label,
+      })),
+    ),
+  );
 }
 
 export function getControls(): Control[] {
@@ -90,20 +134,6 @@ export function readPolicyMarkdown(fileName: string): string {
 
 export function readRego(relativePath: string): string {
   return fs.readFileSync(path.join(ROOT, "policies", relativePath), "utf8");
-}
-
-export function getAgentEvents(): AgentEvent[] {
-  const data = readYamlFile<{ events: unknown[] }>(
-    path.join(ROOT, "agent-activity.yaml"),
-  );
-  return data.events.map((e) => AgentEventSchema.parse(e));
-}
-
-export function getIntegrations(): Integration[] {
-  const data = readYamlFile<{ integrations: unknown[] }>(
-    path.join(ROOT, "integrations.yaml"),
-  );
-  return data.integrations.map((i) => IntegrationSchema.parse(i));
 }
 
 export function getSeriesList(): string[] {
