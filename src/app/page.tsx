@@ -15,6 +15,27 @@ export default function OverviewPage() {
         description={`Example narrative only — not an audit platform. Fictitious company (${company.legalName}): ${company.product}`}
       />
 
+      <section className="start-strip">
+        <div>
+          <p className="doc-meta-kicker">Start with the drafts</p>
+          <p className="muted text-sm" style={{ margin: 0, maxWidth: "60ch" }}>
+            The criteria readers are the core of this lab. The example company narrative
+            below is optional context.
+          </p>
+        </div>
+        <div className="start-strip-actions">
+          <Link className="button-link" href="/criteria/trust-services">
+            Trust Services CC
+          </Link>
+          <Link className="button-link" href="/criteria/description">
+            Description Criteria
+          </Link>
+          <Link href="/criteria/changes/trust-services" className="text-sm">
+            What changed from 2017
+          </Link>
+        </div>
+      </section>
+
       <dl className="metric-strip">
         <div>
           <dt>Controls in library</dt>

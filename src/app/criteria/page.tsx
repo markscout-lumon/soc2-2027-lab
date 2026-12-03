@@ -12,55 +12,53 @@ export default function CriteriaOverviewPage() {
         description="Educational reference for the AICPA exposure drafts — Trust Services Criteria (Security common criteria) and Description Criteria — plus the big differences from the 2017 editions. This lab is not an audit or compliance platform."
       />
 
-      <aside className="panel muted text-sm">
-        Source drafts: Trust Services Criteria exposure draft dated October 27, 2026;
-        Description Criteria exposure draft dated November 16, 2026. Comments were
-        requested by January 15, 2027. If issued as final, criteria would apply to
-        engagements beginning on or after December 31, 2027 (early implementation
-        permitted). Reproduction here is for reviewing, analyzing, and discussing
-        the drafts, with attribution to the AICPA. Not an official AICPA publication.
-        Not for sale.
+      <aside className="doc-meta-banner">
+        <p className="doc-meta-kicker">Source drafts</p>
+        <p className="muted text-sm" style={{ margin: 0 }}>
+          Trust Services Criteria dated October 27, 2026 · Description Criteria dated
+          November 16, 2026 · Comments requested by January 15, 2027 · If finalized,
+          engagements beginning on or after December 31, 2027 (early implementation
+          permitted). Reproduction here is for reviewing, analyzing, and discussing the
+          drafts, with attribution to the AICPA.
+        </p>
       </aside>
 
       <section className="stack-sm">
         <h2 className="section-title">Documents</h2>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Document</th>
-              <th>Web</th>
-              <th>For agents</th>
-            </tr>
-          </thead>
-          <tbody>
-            {docs.map((doc) => (
-              <tr key={doc.id}>
-                <td>
-                  <div>{doc.title}</div>
-                  <div className="muted text-sm">{doc.summary}</div>
-                </td>
-                <td>
-                  <Link href={doc.href}>Read</Link>
-                </td>
-                <td>
-                  <a href={doc.downloadHref} download className="mono text-sm">
-                    .md
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="doc-card-grid">
+          {docs.map((doc, index) => (
+            <article key={doc.id} className="doc-index-card">
+              <p className="doc-index-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="doc-index-title">{doc.title}</h3>
+              <p className="muted text-sm" style={{ margin: 0, flex: 1 }}>
+                {doc.summary}
+              </p>
+              <div className="doc-index-actions">
+                <Link className="button-link" href={doc.href}>
+                  Read on the web
+                </Link>
+                <a href={doc.downloadHref} download className="text-sm mono">
+                  Download .md
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="stack-sm">
+      <section className="lab-next panel">
         <h2 className="section-title">Also in this lab</h2>
-        <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-          The <Link href="/">lab example</Link> and{" "}
-          <Link href="/report/cover">mock report</Link> use a fictitious company to
-          show how these criteria can look in a narrative Type 2 package. They are
-          teaching aids, not a product for running audits.
+        <p className="muted" style={{ margin: "0.35rem 0 0.85rem", maxWidth: "68ch" }}>
+          The lab example and mock report use a fictitious company to show how these
+          criteria can look in a narrative Type 2 package. Teaching aids only.
         </p>
+        <div className="lab-next-links">
+          <Link href="/">Lab overview</Link>
+          <Link href="/report/cover">Mock report cover</Link>
+          <Link href="/controls">Example controls</Link>
+        </div>
       </section>
     </div>
   );

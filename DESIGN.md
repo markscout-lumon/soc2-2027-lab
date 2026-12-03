@@ -54,7 +54,8 @@ Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight posit
 - Hairline borders (`1px solid var(--line)`); no multi-layer shadows
 - Cards only for control detail drawers and evidence panels
 - Overview metrics use a single segmented strip, not four separate cards
-- Criteria docs: full-bleed reader surface; criterion IDs in mono accent, titles in sans
+- Criteria docs: full-bleed reader surface; teal series bands; criterion statement blocks; points-of-focus as a responsive card grid (not a bullet wall); on-page jump chips
+- Criteria index uses numbered document cards instead of a dense table
 - Lab chrome brands as **SOC 2 2027 Lab** — fictitious company names appear only inside the example examination content
 
 ## Motion
