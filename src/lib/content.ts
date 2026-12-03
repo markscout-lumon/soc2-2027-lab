@@ -14,6 +14,8 @@ import {
   type AgentEvent,
   type Company,
   type Control,
+  type CriteriaCategory,
+  type CriteriaFile,
   type Criterion,
   type Evidence,
   type Integration,
@@ -41,11 +43,57 @@ export function getCompany(): Company {
   return CompanySchema.parse(readYamlFile(path.join(ROOT, "company.yaml")));
 }
 
-export function getCriteria(): { disclaimer: string; criteria: Criterion[] } {
-  const data = CriteriaFileSchema.parse(
+export function getCriteriaFile(): CriteriaFile {
+  return CriteriaFileSchema.parse(
     readYamlFile(path.join(ROOT, "criteria", "soc2-2027.yaml")),
   );
-  return { disclaimer: data.disclaimer, criteria: data.criteria };
+}
+
+export function getCriteriaCategories(): CriteriaCategory[] {
+  return getCriteriaFile().categories;
+}
+
+export function getCriteriaCategory(id: string): CriteriaCategory | undefined {
+  return getCriteriaCategories().find((category) => category.id === id);
+}
+
+/** Flattened criteria for mappings and lab stats (Security CC by default). */
+export function getCriteria(options?: {
+  categoryId?: string;
+}): { disclaimer: string; criteria: Criterion[] } {
+  const data = getCriteriaFile();
+  const categories = options?.categoryId
+    ? data.categories.filter((category) => category.id === options.categoryId)
+    : data.categories.filter((category) => category.id === "security");
+  const criteria: Criterion[] = categories.flatMap((category) =>
+    category.series.flatMap((series) =>
+      series.criteria.map((criterion) => ({
+        id: criterion.id,
+        title: criterion.title,
+        series: series.id,
+        seriesTitle: series.title,
+        categoryId: category.id,
+        categoryLabel: category.label,
+      })),
+    ),
+  );
+  return { disclaimer: data.disclaimer, criteria };
+}
+
+export function getAllCriteria(): Criterion[] {
+  const data = getCriteriaFile();
+  return data.categories.flatMap((category) =>
+    category.series.flatMap((series) =>
+      series.criteria.map((criterion) => ({
+        id: criterion.id,
+        title: criterion.title,
+        series: series.id,
+        seriesTitle: series.title,
+        categoryId: category.id,
+        categoryLabel: category.label,
+      })),
+    ),
+  );
 }
 
 export function getControls(): Control[] {

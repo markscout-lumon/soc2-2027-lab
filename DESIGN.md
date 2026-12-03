@@ -4,7 +4,7 @@
 
 ## World
 
-Operate-mode portfolio lab and criteria reference. Flat neutral surfaces, Geist type, one muted teal accent, and a floating top nav with a collapsible browse panel. Reads as a reference reader plus an optional mock narrative — not an audit/compliance SaaS product. Light and dark themes share the same material language.
+Operate-mode portfolio lab and criteria index. Flat neutral surfaces, Geist type, one muted teal accent, and a left sidebar with collapsible nav groups. Lists criteria by ID/short title; focuses change analysis rather than draft-body republication. Light and dark themes share the same material language. Click cycles System → Light → Dark.
 
 ## Color
 
@@ -39,7 +39,7 @@ Hero heading text gradient: `#000000` → `#666666` (text only).
 
 Hero heading text gradient: `#FFFFFF` → `#9B9B9B` (text only). No background gradients. Subtle noise overlay on `body`.
 
-Theme via Appearance dropdown: System / Light / Dark (persisted as `data-theme`).
+Theme via click-to-cycle control: System → Light → Dark (persisted as `data-theme`).
 
 ## Typography
 
@@ -54,8 +54,7 @@ Theme via Appearance dropdown: System / Light / Dark (persisted as `data-theme`)
 
 ## Shape
 
-- Floating translucent top nav (blurred glass), sized to content, inset from edges
-- Collapsible full-height browse panel for deep routes (not a permanent left rail)
+- Sticky left sidebar (280px) with independent expand/collapse groups
 - Radius: Tailwind steps (`4px` / `8px` / `12px`); nested inner = outer − gap when gap &lt; 32px
 - Spacing scale: 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96
 - Hairline borders; soft tinted shadows; criteria index uses asymmetric staggered cards
@@ -72,7 +71,7 @@ Theme via Appearance dropdown: System / Light / Dark (persisted as `data-theme`)
 ## Components
 
 - Phosphor icons (regular weight)
-- Appearance `<select>` (not sun/moon cycle)
+- Theme cycle button (System → Light → Dark)
 - Skip link, branded 404, footer with main paths
 - Status chips: Pass, Deviation, Coming soon, Not tested (demoted vs accent)
 - Evidence `<details>`; downloadable criteria `.md`

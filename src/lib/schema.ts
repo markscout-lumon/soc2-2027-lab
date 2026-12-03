@@ -2,16 +2,35 @@ import { z } from "zod";
 
 export const CriterionSchema = z.object({
   id: z.string(),
-  series: z.string(),
   title: z.string(),
-  summary: z.string(),
+  series: z.string(),
+  seriesTitle: z.string(),
+  categoryId: z.string(),
+  categoryLabel: z.string(),
+});
+
+export const CriteriaSeriesSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  criteria: z.array(
+    z.object({
+      id: z.string(),
+      title: z.string(),
+    }),
+  ),
+});
+
+export const CriteriaCategorySchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  blurb: z.string(),
+  series: z.array(CriteriaSeriesSchema),
 });
 
 export const CriteriaFileSchema = z.object({
   framework: z.literal("soc2-2027-proposed"),
-  category: z.literal("Security"),
   disclaimer: z.string(),
-  criteria: z.array(CriterionSchema),
+  categories: z.array(CriteriaCategorySchema),
 });
 
 export const ControlTestSchema = z.object({
@@ -119,6 +138,8 @@ export const IntegrationSchema = z.object({
 });
 
 export type Criterion = z.infer<typeof CriterionSchema>;
+export type CriteriaCategory = z.infer<typeof CriteriaCategorySchema>;
+export type CriteriaFile = z.infer<typeof CriteriaFileSchema>;
 export type Control = z.infer<typeof ControlSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export type Company = z.infer<typeof CompanySchema>;

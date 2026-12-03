@@ -43,9 +43,6 @@ export default async function Section4SeriesPage({
               <h2 className="section-title" style={{ margin: "0.2rem 0 0.35rem", fontSize: "1.35rem" }}>
                 {criterion.title}
               </h2>
-              <p className="muted" style={{ margin: 0 }}>
-                {criterion.summary}
-              </p>
             </div>
 
             {mapped.length === 0 ? (

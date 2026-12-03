@@ -19,21 +19,21 @@ export default function OverviewPage() {
       <Reveal>
         <section className="start-strip">
           <div>
-            <p className="doc-meta-kicker">Start with the drafts</p>
+            <p className="doc-meta-kicker">Start with the criteria</p>
             <p className="muted text-sm" style={{ margin: 0, maxWidth: "65ch" }}>
-              The criteria readers are the core of this lab. The example company narrative
-              below is optional context.
+              Browse identifier lists for all five Trust Services Categories, then read
+              the 2017→2027 change notes. This lab does not host full AICPA draft text.
             </p>
           </div>
           <div className="start-strip-actions">
-            <Link className="button-link" href="/criteria/trust-services">
-              Open Trust Services CC
+            <Link className="button-link" href="/criteria">
+              Open criteria lists
             </Link>
-            <Link className="button-link" href="/criteria/description">
-              Open Description Criteria
+            <Link className="button-link" href="/criteria/changes">
+              Read changes from 2017
             </Link>
-            <Link href="/criteria/changes/trust-services" className="text-sm">
-              See what changed from 2017
+            <Link href="/criteria/security" className="text-sm">
+              Security (CC) list
             </Link>
           </div>
         </section>
@@ -95,7 +95,7 @@ export default function OverviewPage() {
           </dl>
           <p className="muted text-sm" style={{ margin: 0 }}>
             Start with the{" "}
-            <Link href="/criteria">proposed 2027 criteria</Link>, open the{" "}
+            <Link href="/criteria">proposed 2027 criteria lists</Link>, open the{" "}
             <Link href="/report/cover">mock SOC 2 report</Link>, or browse the{" "}
             <Link href="/controls">example control library</Link>.
           </p>
@@ -174,7 +174,7 @@ export default function OverviewPage() {
                   <StatusBadge value="soon" label="Coming soon" />
                 </td>
                 <td>
-                  <Link href="/frameworks/availability">Preview framework</Link>
+                  <Link href="/criteria/availability">Criteria list</Link>
                 </td>
               </tr>
               <tr>
@@ -183,7 +183,7 @@ export default function OverviewPage() {
                   <StatusBadge value="soon" label="Coming soon" />
                 </td>
                 <td>
-                  <Link href="/frameworks/confidentiality">Preview framework</Link>
+                  <Link href="/criteria/confidentiality">Criteria list</Link>
                 </td>
               </tr>
               <tr>

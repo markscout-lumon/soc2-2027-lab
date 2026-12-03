@@ -11,16 +11,12 @@ export const NAV: NavItem[] = [
     label: "Criteria",
     children: [
       { href: "/criteria", label: "Overview" },
-      { href: "/criteria/trust-services", label: "Trust Services (2027)" },
-      { href: "/criteria/description", label: "Description Criteria" },
-      {
-        href: "/criteria/changes",
-        label: "Changes from 2017",
-        children: [
-          { href: "/criteria/changes/trust-services", label: "TSC vs 2017" },
-          { href: "/criteria/changes/description", label: "DC vs 2017" },
-        ],
-      },
+      { href: "/criteria/security", label: "Security (CC)" },
+      { href: "/criteria/availability", label: "Availability" },
+      { href: "/criteria/confidentiality", label: "Confidentiality" },
+      { href: "/criteria/processing-integrity", label: "Processing Integrity" },
+      { href: "/criteria/privacy", label: "Privacy" },
+      { href: "/criteria/changes", label: "Changes from 2017" },
     ],
   },
   {
