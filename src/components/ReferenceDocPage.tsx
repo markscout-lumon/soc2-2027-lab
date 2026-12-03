@@ -5,7 +5,7 @@ import type { ReferenceDoc } from "@/lib/reference";
 
 export function ReferenceDocPage({ doc }: { doc: ReferenceDoc }) {
   return (
-    <div className="stack">
+    <div className="stack doc-page">
       <PageHeader title={doc.title} description={doc.summary} />
 
       <div className="doc-toolbar">

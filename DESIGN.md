@@ -45,15 +45,16 @@ Theme is selected via System / Light / Dark (persisted). Applied as `data-theme`
 - **UI / titles / body:** Open Sans (widely used; one family for hierarchy via weight and size, not a display serif)
 - **Code / evidence / IDs:** IBM Plex Mono
 
-Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight positive tracking. Section titles ~1.125rem / 600. Avoid negative letter-spacing on titles. Body measure ~70ch in report prose. Tabular nums in tables.
+Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight positive tracking. Section titles ~1.125rem / 600. Avoid negative letter-spacing on titles. Report prose ~72ch. Criteria document surfaces span the full main column; body copy inside them uses a wider ~105ch measure. Tabular nums in tables. `text-wrap: pretty` on body.
 
 ## Shape
 
-- Sidebar fixed 260px; content fluid
+- Sidebar fixed 272px; main content fluid to the full remaining width
 - Radius 6px on interactive controls; tables mostly square; status chips 4px
 - Hairline borders (`1px solid var(--line)`); no multi-layer shadows
 - Cards only for control detail drawers and evidence panels
 - Overview metrics use a single segmented strip, not four separate cards
+- Criteria docs: full-bleed reader surface; criterion IDs in mono accent, titles in sans
 - Lab chrome brands as **SOC 2 2027 Lab** — fictitious company names appear only inside the example examination content
 
 ## Motion
