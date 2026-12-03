@@ -15,7 +15,7 @@ export default function ReportIndexPage() {
     <div className="stack">
       <PageHeader
         title="SOC 2 Type 2 report"
-        description="Dense mock examination package for praeparo (Security · proposed 2027 TSC)."
+        description="Dense mock examination package for the example company (Security · proposed 2027 TSC)."
       />
       <ul className="panel" style={{ margin: 0 }}>
         {sections.map((s) => (

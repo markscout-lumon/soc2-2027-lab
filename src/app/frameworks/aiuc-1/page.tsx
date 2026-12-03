@@ -12,7 +12,7 @@ export default function AiucSoonPage() {
         <StatusBadge value="soon" label="Coming soon" />
         <p style={{ margin: 0, maxWidth: "55ch" }}>
           An AIUC-1 Statement of Applicability and requirement mapping will land here.
-          The praeparo agent story in Section 3 already sets up the capabilities that
+          The example agent story in Section 3 already sets up the capabilities that
           AIUC-1 would evaluate (data access, unauthorized actions, logging, reliability).
         </p>
       </div>

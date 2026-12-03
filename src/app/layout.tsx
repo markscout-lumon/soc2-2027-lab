@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
+import { Open_Sans, IBM_Plex_Mono } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
+import { ThemeScript } from "@/components/ThemeScript";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["latin"],
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "600", "700"],
 });
 
 const ibmPlex = IBM_Plex_Mono({
@@ -22,11 +18,11 @@ const ibmPlex = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "praeparo · SOC 2 2027 Lab",
-    template: "%s · praeparo Lab",
+    default: "SOC 2 2027 Lab",
+    template: "%s · SOC 2 2027 Lab",
   },
   description:
-    "Interactive portfolio lab: Drata/Vanta-style GRC platform and mock SOC 2 Type 2 report on the proposed 2027 Trust Services Criteria (Security).",
+    "Interactive portfolio lab: Drata/Vanta-style GRC platform and mock SOC 2 Type 2 report on the proposed 2027 Trust Services Criteria (Security). Uses a fictitious company as the examination example.",
 };
 
 export default function RootLayout({
@@ -37,9 +33,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${instrument.variable} ${ibmPlex.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${openSans.variable} ${ibmPlex.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <ThemeScript />
         <AppShell>{children}</AppShell>
       </body>
     </html>

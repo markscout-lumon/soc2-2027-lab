@@ -4,49 +4,69 @@
 
 ## World
 
-Operate-mode portfolio lab. Calm ink-on-paper compliance product with precise type, tabular data, and restrained teal accent. Feels like a real GRC console that happens to live in a portfolio — not a SaaS marketing page.
+Operate-mode portfolio lab. Calm ink-on-paper compliance product with precise type, tabular data, and restrained teal accent. Feels like a real GRC console that happens to live in a portfolio — not a SaaS marketing page and not a branded product launch for the fictitious exam company. Ships light and dark themes that keep the same material language (paper, surface, hairline rules).
 
 ## Color
+
+### Light
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `--paper` | `#F3F5F7` | App background |
 | `--surface` | `#FFFFFF` | Panels, tables |
 | `--ink` | `#0B1220` | Primary text |
-| `--muted` | `#4B5568` | Secondary text |
+| `--muted` | `#3D4656` | Secondary text (≥4.5:1 on paper/surface) |
 | `--line` | `#D5DBE3` | Borders, rules |
 | `--accent` | `#0E7490` | Links, active nav, focus |
 | `--accent-soft` | `#E0F2F7` | Active nav wash, chips |
 | `--ok` | `#047857` | Pass / operating effectively |
-| `--warn` | `#B45309` | Deviation / attention |
-| `--soon` | `#6B7280` | Coming soon badge |
+| `--warn` | `#92400E` | Deviation / attention |
+| `--soon` | `#374151` | Coming soon badge text |
 
-Light UI only (desk / portfolio reading). No purple gradients, no glow.
+### Dark
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--paper` | `#0B1220` | App background |
+| `--surface` | `#121A28` | Panels, tables |
+| `--ink` | `#E8EEF5` | Primary text |
+| `--muted` | `#A8B3C4` | Secondary text |
+| `--line` | `#2A3548` | Borders, rules |
+| `--accent` | `#5EEAD4` | Links, active nav, focus |
+| `--accent-soft` | `#16353A` | Active nav wash |
+| `--ok` | `#34D399` | Pass |
+| `--warn` | `#FBBF24` | Deviation |
+| `--soon` | `#D1D5DB` | Coming soon badge text |
+
+Theme is selected via System / Light / Dark (persisted). Applied as `data-theme` on `<html>`. No purple gradients, no glow.
 
 ## Typography
 
-- **Display / brand:** Instrument Serif
-- **UI / body:** Source Sans 3
+- **UI / titles / body:** Open Sans (widely used; one family for hierarchy via weight and size, not a display serif)
 - **Code / evidence / IDs:** IBM Plex Mono
 
-Scale: 12 / 14 / 16 / 20 / 28 / 40. Body measure ~70ch in report prose. Tabular nums in tables.
+Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight positive tracking. Section titles ~1.125rem / 600. Avoid negative letter-spacing on titles. Body measure ~70ch in report prose. Tabular nums in tables.
 
 ## Shape
 
 - Sidebar fixed 260px; content fluid
-- Radius 6px on interactive controls; tables mostly square
+- Radius 6px on interactive controls; tables mostly square; status chips 4px
 - Hairline borders (`1px solid var(--line)`); no multi-layer shadows
 - Cards only for control detail drawers and evidence panels
+- Overview metrics use a single segmented strip, not four separate cards
+- Lab chrome brands as **SOC 2 2027 Lab** — fictitious company names appear only inside the example examination content
 
 ## Motion
 
 - Sidebar active indicator 180ms ease-out
+- Nav chevron rotate 180ms ease-out
 - Evidence dropdown expand 160ms ease-out
 - Prefer `prefers-reduced-motion: reduce`
 
 ## Components
 
-- Left rail with nested Platform / Report groups
+- Left rail with nested Platform / Report groups; independent collapsible sections (Platform, Frameworks, Report, Section 4) with SVG chevrons; ancestors of the active route auto-expand
+- Theme toggle in the sidebar footer (System → Light → Dark)
 - Status chips: Pass, Deviation, Coming soon, Not tested
 - Dense data tables for controls and Section 4
 - Evidence `<details>` / dropdown with mono artifact body

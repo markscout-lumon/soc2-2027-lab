@@ -14,7 +14,7 @@ export default function PoliciesPage() {
       {policies.map((p) => (
         <section key={p.id} className="panel stack-sm">
           <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-            <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+            <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
               {p.title}
             </h2>
             <span className="mono text-sm muted">{p.id}</span>
@@ -31,7 +31,7 @@ export default function PoliciesPage() {
       {rego.map((r) => (
         <section key={r.id} className="panel stack-sm">
           <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-            <h2 className="brand-serif" style={{ margin: 0, fontSize: "1.25rem" }}>
+            <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
               {r.title}
             </h2>
             <span className="mono text-sm muted">{r.id}</span>
