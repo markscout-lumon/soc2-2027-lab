@@ -10,7 +10,7 @@ gh auth login -h github.com
 
 # from this directory, after committing
 gh repo create soc2-2027-lab --public --source=. --remote=origin --push \
-  --description "Interactive SOC 2 2027 lab (praeparo.ai) — mock Type 2 Security report + GRC platform"
+  --description "Interactive SOC 2 2027 lab (praeparo) — mock Type 2 Security report + GRC platform"
 ```
 
 Or create an empty public repo in the GitHub UI, then:

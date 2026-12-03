@@ -22,8 +22,8 @@ const ibmPlex = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "praeparo.ai · SOC 2 2027 Lab",
-    template: "%s · praeparo.ai Lab",
+    default: "praeparo · SOC 2 2027 Lab",
+    template: "%s · praeparo Lab",
   },
   description:
     "Interactive portfolio lab: Drata/Vanta-style GRC platform and mock SOC 2 Type 2 report on the proposed 2027 Trust Services Criteria (Security).",

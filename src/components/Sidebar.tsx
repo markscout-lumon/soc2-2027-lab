@@ -47,7 +47,7 @@ export function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-brand">
         <Link href="/">
-          <span className="brand-serif">praeparo.ai</span>
+          <span className="brand-serif">praeparo</span>
           <span className="brand-sub">SOC 2 2027 Lab</span>
         </Link>
       </div>

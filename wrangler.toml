@@ -1,3 +1,8 @@
 name = "soc2-2027-lab"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "out"
+
+# Static Next.js export (`npm run build` → `out/`).
+# Deployed as Workers static assets via `npx wrangler deploy` (not Pages API).
+[assets]
+directory = "./out"
+not_found_handling = "404-page"

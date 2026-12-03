@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "export": "next build",
-    "pages": "npm run build && npx wrangler pages deploy out --project-name=soc2-2027-lab"
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "next": "16.5.0",

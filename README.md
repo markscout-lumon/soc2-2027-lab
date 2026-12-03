@@ -1,6 +1,6 @@
-# praeparo.ai · SOC 2 2027 Lab
+# praeparo · SOC 2 2027 Lab
 
-Interactive **open-source portfolio lab**: a Drata/Vanta-style GRC platform plus a dense mock **SOC 2 Type 2** report for fictitious company **praeparo.ai**.
+Interactive **open-source portfolio lab**: a Drata/Vanta-style GRC platform plus a dense mock **SOC 2 Type 2** report for fictitious company **praeparo**.
 
 - **In scope:** Security (proposed 2027 Trust Services Criteria)
 - **Coming soon:** Availability, Confidentiality, AIUC-1

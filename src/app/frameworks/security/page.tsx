@@ -10,7 +10,7 @@ export default function SecurityFrameworkPage() {
     <div className="stack">
       <PageHeader
         title="Security · proposed 2027 common criteria"
-        description="CC1–CC8 coverage for the praeparo.ai Type 2 examination narrative."
+        description="CC1–CC8 coverage for the praeparo Type 2 examination narrative."
       />
       <p className="muted text-sm panel">{disclaimer}</p>
       {series.map((s) => {

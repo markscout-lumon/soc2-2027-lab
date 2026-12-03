@@ -3,11 +3,11 @@ title: Section 3 — System Description
 body: |
   ### DC overview — company and services
 
-  Praeparo Technologies, Inc. (“Praeparo”) provides **praeparo.ai**, an internal GRC engineering agent platform used by Praeparo’s compliance teams. Agents help scope systems for compliance engagements, collect evidence from connected systems through APIs and MCP servers, draft Rego policies and policy-as-code repository changes, and open pull requests. Humans review and approve before merge.
+  Praeparo Technologies, Inc. (“Praeparo”) provides **praeparo**, an internal GRC engineering agent platform used by Praeparo’s compliance teams. Agents help scope systems for compliance engagements, collect evidence from connected systems through APIs and MCP servers, draft Rego policies and policy-as-code repository changes, and open pull requests. Humans review and approve before merge.
 
   ### System boundaries
 
-  In scope for this examination: the praeparo.ai control plane (agent orchestrator, MCP gateway, evidence store, policy repositories, identity integrations) and the supporting AWS infrastructure managed by Praeparo Terraform modules and GitHub Actions pipelines.
+  In scope for this examination: the praeparo control plane (agent orchestrator, MCP gateway, evidence store, policy repositories, identity integrations) and the supporting AWS infrastructure managed by Praeparo Terraform modules and GitHub Actions pipelines.
 
   Out of scope / carved out: physical data centers operated by AWS; hosted model inference operated by the Frontier Model Provider; customer AWS accounts that are only evidence sources (not operated by Praeparo).
 

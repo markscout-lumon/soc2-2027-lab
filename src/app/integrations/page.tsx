@@ -10,7 +10,7 @@ export default function IntegrationsPage() {
     <div className="stack">
       <PageHeader
         title="Integrations"
-        description="Systems the praeparo.ai agent reaches for evidence and change workflows."
+        description="Systems the praeparo agent reaches for evidence and change workflows."
       />
       <table className="data-table">
         <thead>

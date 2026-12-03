@@ -3,7 +3,7 @@ title: Section 1 — Independent Service Auditor’s Report
 body: |
   ### To the Management of Praeparo Technologies, Inc.
 
-  We have examined Praeparo Technologies, Inc.’s (“Praeparo”) accompanying description of its GRC engineering agent platform titled “Praeparo.ai System Description” throughout the period January 1, 2028 to June 30, 2028 (description) based on the criteria for a description of a service organization’s system set forth in the proposed 2027 Description Criteria (the “description criteria”), and the suitability of the design and operating effectiveness of controls stated in the description throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements were achieved based on the trust services criteria relevant to Security set forth in the proposed 2027 Trust Services Criteria (the “applicable trust services criteria”).
+  We have examined Praeparo Technologies, Inc.’s (“Praeparo”) accompanying description of its GRC engineering agent platform titled “Praeparo System Description” throughout the period January 1, 2028 to June 30, 2028 (description) based on the criteria for a description of a service organization’s system set forth in the proposed 2027 Description Criteria (the “description criteria”), and the suitability of the design and operating effectiveness of controls stated in the description throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements were achieved based on the trust services criteria relevant to Security set forth in the proposed 2027 Trust Services Criteria (the “applicable trust services criteria”).
 
   Praeparo uses Amazon Web Services and a hosted model provider. The description indicates that certain complementary subservice organization controls are carved out. Our examination did not extend to controls at those subservice organizations.
 
@@ -19,7 +19,7 @@ body: |
 
   In our opinion, in all material respects:
 
-  a. the description fairly presents the Praeparo.ai system that was designed and implemented throughout the period January 1, 2028 to June 30, 2028 in accordance with the description criteria;
+  a. the description fairly presents the Praeparo system that was designed and implemented throughout the period January 1, 2028 to June 30, 2028 in accordance with the description criteria;
 
   b. the controls stated in the description were suitably designed throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements would be achieved based on the applicable trust services criteria, if the controls operated effectively and if complementary subservice organization and user entity controls assumed in the design operated effectively; and
 

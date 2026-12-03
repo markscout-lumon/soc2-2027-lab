@@ -16,7 +16,7 @@ GRC engineers, IT auditors, and hiring managers reviewing Mark Janowski’s port
 
 ## Product Purpose
 
-Interactive lab showcase for fictitious company **praeparo.ai**: an internal GRC engineering agent that scopes systems, pulls evidence via API/MCP (AWS, GitHub, Okta), drafts Rego/policy-as-code pull requests, and waits for human approval before merge.
+Interactive lab showcase for fictitious company **praeparo**: an internal GRC engineering agent that scopes systems, pulls evidence via API/MCP (AWS, GitHub, Okta), drafts Rego/policy-as-code pull requests, and waits for human approval before merge.
 
 Success means a visitor can browse a compliance platform and a dense mock SOC 2 report (cover + sections 1–5), open evidence for fully evidenced controls, and understand the 2027 Security common criteria mapping — without mistaking the lab for a real attestation.
 
@@ -43,7 +43,7 @@ Portfolio operate/read hybrid: denser and closer to a real GRC product than a ma
 
 ## Terminology
 
-- **praeparo.ai** — fictitious product company in the lab
+- **praeparo** — fictitious product company in the lab
 - **Fully evidenced control** — control with auditor test, evidence artifacts, and conclusion
 - **Coming soon** — Availability, Confidentiality, AIUC-1 placeholders
 

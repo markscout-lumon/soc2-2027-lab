@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Establish requirements for authenticating and authorizing workforce users, service accounts, and the praeparo.ai agent when accessing Praeparo systems and customer engagement evidence sources.
+Establish requirements for authenticating and authorizing workforce users, service accounts, and the praeparo agent when accessing Praeparo systems and customer engagement evidence sources.
 
 ## Requirements
 
