@@ -36,7 +36,7 @@ export function ReferenceDocPage({ doc }: { doc: ReferenceDoc }) {
       <aside className="doc-meta">
         <div className="doc-meta-banner">
           <p className="doc-meta-kicker">Exposure draft extract</p>
-          <p className="muted text-sm" style={{ margin: 0 }}>
+          <p className="muted text-sm" style={{ margin: 0, maxWidth: "65ch" }}>
             For reviewing and discussing the AICPA draft. Not an official AICPA
             publication. Not for sale. Attribute excerpts to the American Institute of
             Certified Public Accountants.
