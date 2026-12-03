@@ -1,0 +1,34 @@
+id: section-1
+title: Section 1 — Independent Service Auditor’s Report
+body: |
+  ### To the Management of Praeparo Technologies, Inc.
+
+  We have examined Praeparo Technologies, Inc.’s (“Praeparo”) accompanying description of its GRC engineering agent platform titled “Praeparo.ai System Description” throughout the period January 1, 2028 to June 30, 2028 (description) based on the criteria for a description of a service organization’s system set forth in the proposed 2027 Description Criteria (the “description criteria”), and the suitability of the design and operating effectiveness of controls stated in the description throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements were achieved based on the trust services criteria relevant to Security set forth in the proposed 2027 Trust Services Criteria (the “applicable trust services criteria”).
+
+  Praeparo uses Amazon Web Services and a hosted model provider. The description indicates that certain complementary subservice organization controls are carved out. Our examination did not extend to controls at those subservice organizations.
+
+  ### Service organization’s responsibilities
+
+  Praeparo is responsible for providing the services covered by the description; stating service commitments and system requirements; identifying risks that threaten achievement of those commitments; designing, implementing, and documenting controls; and preparing the description.
+
+  ### Service auditor’s responsibilities
+
+  Our responsibility is to express an opinion on the description and on the suitability of design and operating effectiveness of controls stated in the description based on our examination. We conducted our examination in accordance with attestation standards established by the AICPA (lab simulation). Those standards require that we plan and perform our examination to obtain reasonable assurance about whether, in all material respects, the description is presented in accordance with the description criteria and the controls stated therein were suitably designed and operated effectively to provide reasonable assurance that the service commitments and system requirements were achieved based on the applicable trust services criteria.
+
+  ### Opinion
+
+  In our opinion, in all material respects:
+
+  a. the description fairly presents the Praeparo.ai system that was designed and implemented throughout the period January 1, 2028 to June 30, 2028 in accordance with the description criteria;
+
+  b. the controls stated in the description were suitably designed throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements would be achieved based on the applicable trust services criteria, if the controls operated effectively and if complementary subservice organization and user entity controls assumed in the design operated effectively; and
+
+  c. the controls stated in the description operated effectively throughout the period to provide reasonable assurance that Praeparo’s service commitments and system requirements were achieved based on the applicable trust services criteria, if complementary subservice organization and user entity controls assumed in the design operated effectively.
+
+  ### Emphasis of matter — proposed criteria
+
+  This examination applied the proposed 2027 Trust Services Criteria prior to final issuance by the AICPA, as permitted under early-adoption language in the exposure draft. Users should obtain the final criteria when available.
+
+  Northbridge Assurance LLP  
+  Columbus, Ohio  
+  August 15, 2028

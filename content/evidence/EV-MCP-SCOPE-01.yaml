@@ -1,0 +1,25 @@
+id: EV-MCP-SCOPE-01
+title: MCP gateway engagement scope grant
+sourceSystem: MCP Gateway
+collectedAt: 2028-04-12T14:22:07Z
+hash: sha256:6f2a9c1e8b4d0f71a3c5e9b2d8f0a4c6e1b3d5f7a9c0e2b4d6f8a1c3e5b7d9f0
+kind: mcp-log
+summary: Per-engagement credential grant limiting the agent to read-only AWS Config and GitHub metadata APIs.
+body: |
+  engagement_id: eng-acme-q2-2028
+  grant_id: mcp-grant-88421
+  principal: agent:praeparo-grc
+  expires_at: 2028-04-12T18:00:00Z
+  permissions:
+    - aws:config:Get*
+    - aws:config:Describe*
+    - aws:iam:GetRole
+    - aws:iam:ListAttachedRolePolicies
+    - github:metadata:read
+    - github:pull_requests:read
+  denied_examples:
+    - aws:iam:Create*
+    - aws:s3:Delete*
+    - github:contents:write
+  issued_by: mcp-gateway/v2.4.1
+  approval_ticket: JIRA-GRC-4412

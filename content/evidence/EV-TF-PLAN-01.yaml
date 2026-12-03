@@ -1,0 +1,28 @@
+id: EV-TF-PLAN-01
+title: Terraform plan artifact (excerpt)
+sourceSystem: GitHub Actions
+collectedAt: 2028-03-18T16:05:22Z
+hash: sha256:55aa66bb77cc88dd99ee00ff11223344556677889900aabbccddeeff00112233
+kind: terraform-plan
+summary: Plan for adding a GuardDuty publishing destination; no destroys; apply gated on environment approval.
+body: |
+  Terraform used the selected providers to generate the following execution plan.
+
+  Resource actions are indicated with the following symbols:
+    + create
+
+  Terraform will perform the following actions:
+
+  # aws_guardduty_publishing_destination.security_logging will be created
+  + resource "aws_guardduty_publishing_destination" "security_logging" {
+      + destination_arn  = "arn:aws:s3:::praeparo-gd-findings"
+      + destination_type = "S3"
+      + detector_id      = "abc123"
+      + kms_key_arn      = "arn:aws:kms:us-east-1:999988887777:key/gd"
+    }
+
+  Plan: 1 to add, 0 to change, 0 to destroy.
+
+  Workflow: terraform-prod.yml
+  OIDC role: arn:aws:iam::999988887777:role/gha-terraform-plan
+  Static keys in workflow: none

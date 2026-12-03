@@ -1,0 +1,21 @@
+id: PRE-11
+title: "Agent activity logging"
+description: >-
+  Every prompt, tool call, evidence pull, and approval decision is logged to the security logging account.
+owner: "Platform Engineering"
+frequency: "Continuous"
+type: detective
+status: operating
+maps:
+  soc2:
+    - CC6.1
+tests:
+  - procedure: >-
+      Inspected logging configuration and sampled agent activity records for required fields (timestamp, actor, engagement, tool, resource, outcome). Traced three evidence pulls from MCP log to hashed S3 objects.
+    sampleSize: "25 agent sessions across 3 months"
+    evidenceIds:
+      - EV-MCP-LOG-01
+      - EV-S3-HASH-01
+    conclusion: >-
+      Required telemetry fields were present and correlated to evidence objects. Logging pipeline operated throughout the sample.
+    result: pass

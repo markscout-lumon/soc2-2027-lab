@@ -1,0 +1,16 @@
+id: section-5
+title: Section 5 — Other Information Provided by the Service Organization
+body: |
+  The following information is provided by Praeparo management and is **not** covered by the service auditor’s opinion.
+
+  ### Forward-looking product roadmap (unaudited)
+
+  Praeparo intends to extend the lab and platform narratives to Availability and Confidentiality categories and to publish an AIUC-1 Statement of Applicability in a future release. Those frameworks appear as “Coming soon” in the companion compliance console.
+
+  ### Criteria version note (unaudited)
+
+  Management elected early application of the proposed 2027 Trust Services Criteria for this laboratory examination narrative. When the AICPA issues final criteria, Praeparo expects to remap control identifiers and refresh points of focus without changing the underlying AWS / Terraform / GitHub control design.
+
+  ### Contact
+
+  For questions about this portfolio lab (not a real attestation), contact the project author via [markjanowski.dev](https://markjanowski.dev).

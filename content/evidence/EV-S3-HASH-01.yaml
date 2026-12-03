@@ -1,0 +1,16 @@
+id: EV-S3-HASH-01
+title: Evidence object integrity record
+sourceSystem: S3 Evidence Store
+collectedAt: 2028-05-03T09:41:34Z
+hash: sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90112233445566778899aabbccddeeff00
+kind: config
+summary: Object metadata showing content hash, retention, and write-once object lock.
+body: |
+  bucket: praeparo-evidence-prod
+  key: eng-acme-q2-2028/20280503/config-s3.json
+  content_sha256: 9c8b7a695847362514a3b2c1d0e9f8a7b6c5d4e3f2a190817263544556677889
+  object_lock_mode: GOVERNANCE
+  retain_until: 2031-05-03T00:00:00Z
+  sse: aws:kms
+  kms_key: arn:aws:kms:us-east-1:111122223333:key/abcd-efgh
+  written_by: role/praeparo-agent-evidence-writer

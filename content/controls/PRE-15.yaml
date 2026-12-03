@@ -1,0 +1,21 @@
+id: PRE-15
+title: "Agent code and Rego change control"
+description: >-
+  Changes to agent code and Rego policies require pull request review and passing automated tests.
+owner: "GRC Engineering"
+frequency: "Per change"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC7.3
+tests:
+  - procedure: >-
+      Sampled merges to agent and policy repositories. Confirmed required reviewers, CI policy unit tests, and branch protection preventing direct pushes to main.
+    sampleSize: "18 policy/agent PRs"
+    evidenceIds:
+      - EV-GH-PR-REGO-01
+      - EV-REGO-TEST-01
+    conclusion: >-
+      Branch protection and required checks were enforced. All sampled merges had passing Rego tests and at least one approving review.
+    result: pass

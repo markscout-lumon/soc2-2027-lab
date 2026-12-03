@@ -1,0 +1,32 @@
+id: EV-AWS-IAM-01
+title: Agent read-only IAM role policy (excerpt)
+sourceSystem: AWS IAM
+collectedAt: 2028-04-12T14:23:11Z
+hash: sha256:11aa22bb33cc44dd55ee66ff77889900aabbccddeeff00112233445566778899
+kind: config
+summary: IAM policy attached to the engagement-scoped agent role showing Config and describe-only actions.
+body: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "EvidenceReadOnly",
+        "Effect": "Allow",
+        "Action": [
+          "config:GetComplianceDetailsByConfigRule",
+          "config:DescribeConfigRules",
+          "config:GetResourceConfigHistory",
+          "ec2:Describe*",
+          "rds:Describe*",
+          "s3:GetBucketEncryption",
+          "s3:GetBucketPolicyStatus"
+        ],
+        "Resource": "*",
+        "Condition": {
+          "StringEquals": {
+            "aws:PrincipalTag/engagement": "eng-acme-q2-2028"
+          }
+        }
+      }
+    ]
+  }

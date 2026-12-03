@@ -1,0 +1,90 @@
+framework: soc2-2027-proposed
+category: Security
+disclaimer: >-
+  Criterion identifiers and short titles follow secondary summaries of the
+  AICPA Assurance Services Executive Committee exposure draft dated October
+  2026. This lab is not an official AICPA publication. Labels may change when
+  the criteria are finalized. Comments on the draft were due January 15, 2027;
+  if issued as final, the criteria would apply to engagements beginning on or
+  after December 31, 2027, with early adoption permitted.
+criteria:
+  - id: CC1.1
+    series: CC1
+    title: Integrity and Ethical Values
+    summary: Commitment to integrity and ethical values across the entity.
+  - id: CC1.2
+    series: CC1
+    title: Commitment to Competence
+    summary: Board and management establish competence expectations and accountability.
+  - id: CC2.1
+    series: CC2
+    title: System Documentation
+    summary: The system and its boundaries are documented for users of the report.
+  - id: CC2.2
+    series: CC2
+    title: Communication of Policies, Components, and Responsibilities
+    summary: Policies and responsibilities are communicated to personnel.
+  - id: CC3.1
+    series: CC3
+    title: Establish and Structure the Risk Management Program
+    summary: Risk management program structure, ownership, and scope.
+  - id: CC3.2
+    series: CC3
+    title: Execute the Risk Management Program
+    summary: Risks are identified, analyzed, and responded to.
+  - id: CC3.3
+    series: CC3
+    title: Monitor and Improve the Risk Management Program
+    summary: The risk program is monitored and improved over time.
+  - id: CC4.1
+    series: CC4
+    title: Monitoring and Communication of Deficiencies
+    summary: Control deficiencies are identified, evaluated, and communicated.
+  - id: CC5.1
+    series: CC5
+    title: Logical Access Over System Resources
+    summary: Logical access to system resources is authorized, provisioned, and reviewed.
+  - id: CC5.2
+    series: CC5
+    title: Data Center and Facility Management
+    summary: Physical facilities supporting the system are managed (as applicable).
+  - id: CC5.3
+    series: CC5
+    title: Management of Information Technology Devices and Software
+    summary: Devices and software in the system boundary are inventoried and managed.
+  - id: CC5.4
+    series: CC5
+    title: Network Integrity and Boundary Protection
+    summary: Network boundaries and integrity protections are implemented.
+  - id: CC5.5
+    series: CC5
+    title: Encryption of Data
+    summary: Data is encrypted in transit and at rest with managed keys.
+  - id: CC5.6
+    series: CC5
+    title: Vulnerability Identification and Management
+    summary: Vulnerabilities are identified, prioritized, and remediated.
+  - id: CC6.1
+    series: CC6
+    title: Monitoring and Operation of System Components
+    summary: System components are monitored and operated to meet objectives.
+  - id: CC6.2
+    series: CC6
+    title: Incident Response Programs
+    summary: Security incidents are detected, responded to, and recovered from.
+  - id: CC7.1
+    series: CC7
+    title: Infrastructure Development and Change Management
+    summary: Infrastructure changes are authorized, tested, and approved.
+  - id: CC7.2
+    series: CC7
+    title: Acquired Software Development and Change Management
+    summary: Acquired software and models are evaluated before use and update.
+  - id: CC7.3
+    series: CC7
+    title: Internally Developed Software Development and Change Management
+    summary: Internally developed software changes follow review and testing.
+  - id: CC8.1
+    series: CC8
+    title: Vendor Management
+    summary: Vendors and subservice organizations are inventoried, evaluated, and monitored.

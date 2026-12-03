@@ -1,0 +1,19 @@
+integrations:
+  - id: aws
+    name: Amazon Web Services
+    status: connected
+    scope: Config, IAM read, CloudTrail lake (security-logging)
+    auth: OIDC / IAM roles tagged by engagement
+    lastSync: 2028-06-30T23:55:00Z
+  - id: github
+    name: GitHub
+    status: connected
+    scope: Metadata, PR read; PR write for agent proposals only
+    auth: GitHub App (fine-grained)
+    lastSync: 2028-06-30T23:58:00Z
+  - id: okta
+    name: Okta
+    status: connected
+    scope: User and group directory read for access reviews
+    auth: OAuth API token in Secrets Manager
+    lastSync: 2028-06-30T22:10:00Z

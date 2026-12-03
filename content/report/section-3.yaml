@@ -1,0 +1,43 @@
+id: section-3
+title: Section 3 — System Description
+body: |
+  ### DC overview — company and services
+
+  Praeparo Technologies, Inc. (“Praeparo”) provides **praeparo.ai**, an internal GRC engineering agent platform used by Praeparo’s compliance teams. Agents help scope systems for compliance engagements, collect evidence from connected systems through APIs and MCP servers, draft Rego policies and policy-as-code repository changes, and open pull requests. Humans review and approve before merge.
+
+  ### System boundaries
+
+  In scope for this examination: the praeparo.ai control plane (agent orchestrator, MCP gateway, evidence store, policy repositories, identity integrations) and the supporting AWS infrastructure managed by Praeparo Terraform modules and GitHub Actions pipelines.
+
+  Out of scope / carved out: physical data centers operated by AWS; hosted model inference operated by the Frontier Model Provider; customer AWS accounts that are only evidence sources (not operated by Praeparo).
+
+  ### Infrastructure
+
+  - AWS accounts: production, staging, security-logging
+  - Compute: ECS Fargate
+  - Data: RDS PostgreSQL; S3 evidence store with object hashes and Object Lock
+  - Cryptography: AWS KMS customer managed keys; TLS in transit
+  - Monitoring: CloudTrail, GuardDuty, centralized logging in the security-logging account
+  - Identity: IAM Identity Center federated with Okta; workforce MFA
+
+  Infrastructure is defined in Terraform modules with remote state in S3. GitHub Actions authenticates to AWS with OIDC (short-lived credentials; no long-lived access keys in workflows).
+
+  ### Software and agent capabilities
+
+  The agent runtime plans multi-step work, calls tools through the MCP gateway, and writes proposed policy changes as GitHub pull requests. Tool calls are authorized against engagement-scoped credentials. Guardrails inspect retrieved content for injected instructions. High-impact actions (merge, policy publish) require human approval.
+
+  ### People
+
+  Platform Engineering operates infrastructure and the MCP gateway. GRC Engineering maintains Rego libraries and reviews agent proposals. Security owns risk assessment, vulnerability management, and incident response. Compliance owns policies, vendor reviews, and examination coordination.
+
+  ### Procedures and control environment
+
+  Security policies and a code of conduct are approved annually. Roles for security, compliance, and agent-action ownership are assigned. Risk assessments include agent misuse scenarios. Access is provisioned through Okta with MFA and reviewed quarterly. Changes to Terraform, agent code, and Rego follow pull request review. Vendors including AWS and the model provider are reviewed annually.
+
+  ### Complementary subservice organization controls (CSOCs)
+
+  Users of this report should assume AWS and the model provider maintain physical security, hypervisor isolation, and availability of their respective services. Praeparo reviews available SOC reports for those providers as part of vendor management.
+
+  ### Complementary user entity controls (CUECs)
+
+  Internal Praeparo compliance users are responsible for correctly defining engagement scope, reviewing agent-proposed policies before merge, and protecting Okta credentials.

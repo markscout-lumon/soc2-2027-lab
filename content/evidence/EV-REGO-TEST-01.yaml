@@ -1,0 +1,15 @@
+id: EV-REGO-TEST-01
+title: OPA unit test results for S3 CMK policy
+sourceSystem: GitHub Actions / OPA
+collectedAt: 2028-05-03T10:08:33Z
+hash: sha256:deadbeefcafebabe0123456789abcdef0123456789abcdef0123456789abcdef
+kind: policy
+summary: opa test output showing pass and fail fixtures for bucket encryption rules.
+body: |
+  $ opa test policies/ -v
+  policies/s3_cmk_test.rego:
+    data.policies.s3_cmk_test.test_deny_unencrypted PASS (0.2ms)
+    data.policies.s3_cmk_test.test_allow_cmk PASS (0.1ms)
+    data.policies.s3_cmk_test.test_deny_aes256_only PASS (0.1ms)
+  --------------------------------------------------------------------------------
+  PASS: 3/3

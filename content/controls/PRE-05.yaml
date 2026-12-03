@@ -1,0 +1,11 @@
+id: PRE-05
+title: "Workforce SSO and MFA via Okta"
+description: >-
+  Employees authenticate through Okta SSO with MFA for corporate and production-adjacent access.
+owner: "Identity Lead"
+frequency: "Continuous"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC5.1

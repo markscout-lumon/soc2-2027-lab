@@ -1,0 +1,21 @@
+id: cover
+title: Cover Page
+body: |
+  ## SOC 2® Type 2 Report
+
+  **Praeparo Technologies, Inc. (praeparo.ai)**  
+  Security — Proposed 2027 Trust Services Criteria
+
+  | Field | Value |
+  | --- | --- |
+  | Examination type | Type 2 (design and operating effectiveness) |
+  | Trust services category | Security (Common Criteria) |
+  | Criteria version | Proposed 2027 Trust Services Criteria (exposure draft) |
+  | Period | January 1, 2028 – June 30, 2028 |
+  | Report date | August 15, 2028 |
+  | Service auditor | Northbridge Assurance LLP (fictitious) |
+  | Subservice organizations | Amazon Web Services; Frontier Model Provider (carve-out) |
+
+  ### Important lab notice
+
+  This document is a **portfolio laboratory artifact**. It is not a real SOC 2 report, is not issued under AICPA attestation standards, and must not be relied on for vendor diligence. Criterion numbering reflects secondary summaries of the October 2026 AICPA exposure draft and may change when the criteria are finalized.

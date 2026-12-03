@@ -1,0 +1,13 @@
+id: PRE-01
+title: "Security policies and code of conduct"
+description: >-
+  Security policies and a code of conduct are approved by leadership and reviewed at least annually.
+owner: "Head of Compliance"
+frequency: "Annual"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC1.1
+    - CC2.1
+    - CC2.2

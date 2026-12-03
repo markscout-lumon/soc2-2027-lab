@@ -1,0 +1,22 @@
+id: PRE-06
+title: "Scoped read-only agent connectors"
+description: >-
+  Agent connectors to AWS, GitHub, and Okta use per-engagement scoped, least-privilege credentials issued through the MCP gateway.
+owner: "Platform Engineering"
+frequency: "Per engagement"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC5.1
+    - CC5.3
+tests:
+  - procedure: >-
+      Selected a sample of active engagements and inspected MCP gateway credential grants, IAM permission sets, and GitHub App installation scopes for least privilege and read-only evidence collection.
+    sampleSize: "15 of 47 engagements in the period"
+    evidenceIds:
+      - EV-MCP-SCOPE-01
+      - EV-AWS-IAM-01
+    conclusion: >-
+      Connector credentials were scoped to the engagement systems and used read-only roles. No standing admin credentials were observed for the agent.
+    result: pass

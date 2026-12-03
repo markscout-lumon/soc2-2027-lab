@@ -1,0 +1,12 @@
+id: PRE-03
+title: "Annual risk assessment including agent risks"
+description: >-
+  A yearly risk assessment covers the platform, connectors, and AI agent misuse scenarios.
+owner: "Head of Security"
+frequency: "Annual"
+type: detective
+status: operating
+maps:
+  soc2:
+    - CC3.1
+    - CC3.2

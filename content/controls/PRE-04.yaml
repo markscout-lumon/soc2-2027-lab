@@ -1,0 +1,12 @@
+id: PRE-04
+title: "Control deficiency tracking"
+description: >-
+  Control deficiencies and audit findings are logged, owned, and tracked to remediation.
+owner: "Head of Compliance"
+frequency: "Continuous"
+type: detective
+status: operating
+maps:
+  soc2:
+    - CC4.1
+    - CC3.3

@@ -1,0 +1,23 @@
+policies:
+  - id: POL-ACCESS
+    title: Access Control Policy
+    owner: Identity Lead
+    reviewedAt: 2028-01-15
+    path: access-control.md
+  - id: POL-CHANGE
+    title: Change Management Policy
+    owner: Platform Engineering
+    reviewedAt: 2028-02-01
+    path: change-management.md
+  - id: POL-IR
+    title: Incident Response Policy
+    owner: Head of Security
+    reviewedAt: 2028-01-20
+    path: incident-response.md
+
+rego:
+  - id: REGO-S3-CMK
+    title: Require S3 bucket CMK encryption
+    controlIds: [PRE-15, PRE-19, PRE-08]
+    path: ../rego/s3_cmk.rego
+    lastPr: "praeparo/customer-acme-policies#128"

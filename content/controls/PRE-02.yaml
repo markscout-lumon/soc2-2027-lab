@@ -1,0 +1,11 @@
+id: PRE-02
+title: "Security and compliance roles"
+description: >-
+  Security, compliance, and agent-action ownership roles are assigned and documented.
+owner: "COO"
+frequency: "Annual"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC1.2

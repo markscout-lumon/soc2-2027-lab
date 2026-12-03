@@ -1,0 +1,20 @@
+id: EV-GH-PR-APPROVAL-01
+title: Branch protection requiring human approval for agent PRs
+sourceSystem: GitHub
+collectedAt: 2028-02-01T11:00:00Z
+hash: sha256:11223344556677889900aabbccddeeff00112233445566778899aabbccddeeff
+kind: github-pr
+summary: Repository ruleset preventing the agent identity from merging and requiring human review.
+body: |
+  repository: praeparo/customer-acme-policies
+  ruleset: agent-human-gate
+  enforcement: active
+  rules:
+    - required_approving_review_count: 1
+    - dismiss_stale_reviews: true
+    - require_code_owner_reviews: true
+    - block_merges_by:
+        - agent:praeparo-grc
+    - required_status_checks:
+        - opa-test
+  last_verified: 2028-06-28

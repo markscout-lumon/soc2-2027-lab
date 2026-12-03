@@ -1,0 +1,33 @@
+id: EV-MCP-LOG-01
+title: Agent session telemetry excerpt
+sourceSystem: Security Logging Account / CloudWatch
+collectedAt: 2028-05-03T09:41:55Z
+hash: sha256:9c8b7a695847362514a3b2c1d0e9f8a7b6c5d4e3f2a190817263544556677889
+kind: mcp-log
+summary: Logged prompt, tool calls, evidence pulls, and human approval for a Rego proposal session.
+body: |
+  session_id: agt-20280503-0941
+  engagement_id: eng-acme-q2-2028
+  events:
+    - ts: 2028-05-03T09:41:12Z
+      type: prompt
+      actor: agent:praeparo-grc
+      preview: "Draft Rego to require S3 bucket CMK encryption for in-scope buckets"
+    - ts: 2028-05-03T09:41:18Z
+      type: tool_call
+      tool: mcp.aws.config.get_compliance
+      resource: s3-cmk-required
+      outcome: ok
+    - ts: 2028-05-03T09:41:33Z
+      type: evidence_pull
+      object: s3://praeparo-evidence/eng-acme-q2-2028/20280503/config-s3.json
+      sha256: 9c8b7a6958473625...
+    - ts: 2028-05-03T09:44:02Z
+      type: pr_opened
+      repo: praeparo/customer-acme-policies
+      pr: 128
+    - ts: 2028-05-03T10:12:44Z
+      type: human_approval
+      actor: user:m.chen
+      decision: approve
+      pr: 128

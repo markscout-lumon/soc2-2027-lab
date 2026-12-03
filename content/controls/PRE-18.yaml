@@ -1,0 +1,12 @@
+id: PRE-18
+title: "Injected-instruction guardrails on evidence"
+description: >-
+  Guardrails inspect retrieved evidence content for embedded instructions before the agent acts on it.
+owner: "AppSec"
+frequency: "Continuous"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC6.1
+    - CC5.6

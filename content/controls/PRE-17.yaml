@@ -1,0 +1,24 @@
+id: PRE-17
+title: "Human approval before agent merges"
+description: >-
+  A person must approve agent-authored pull requests before merge or customer delivery.
+owner: "GRC Engineering"
+frequency: "Per change"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC7.3
+    - CC5.1
+tests:
+  - procedure: >-
+      Inspected agent-opened PRs for required human approval rules and sampled merges to confirm the merging actor was a human reviewer, not the agent identity.
+    sampleSize: "30 agent-authored PRs"
+    evidenceIds:
+      - EV-GH-PR-APPROVAL-01
+      - EV-MCP-LOG-01
+    conclusion: >-
+      Required human approvals were present prior to merge for 29 of 30 PRs. One PR was merged by a human without the secondary reviewer due to break-glass; documented as a deviation with compensating ticket.
+    result: deviation
+    deviation: >-
+      1 of 30 agent PRs merged with single human approval under documented break-glass; ticket PRE-17-DEV-01 closed within SLA.

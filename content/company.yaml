@@ -1,0 +1,40 @@
+name: praeparo.ai
+legalName: Praeparo Technologies, Inc.
+product: >-
+  Internal GRC engineering agent used by Praeparo compliance teams to scope
+  systems, collect evidence over API and MCP connectors, and open
+  policy-as-code pull requests for human review.
+examination:
+  type: SOC 2 Type 2
+  category: Security
+  criteriaVersion: Proposed 2027 Trust Services Criteria (AICPA exposure draft)
+  periodStart: 2028-01-01
+  periodEnd: 2028-06-30
+  reportDate: 2028-08-15
+  serviceAuditor: Northbridge Assurance LLP (fictitious)
+architecture:
+  summary: >-
+    Multi-tenant control plane on AWS with Terraform-managed infrastructure,
+    GitHub Actions CI/CD using OIDC to AWS, and an agent runtime that reaches
+    AWS, GitHub, and Okta through an MCP gateway with per-engagement scoped
+    credentials. High-impact agent writes require human approval before merge.
+  accounts:
+    - praeparo-prod
+    - praeparo-staging
+    - praeparo-security-logging
+  components:
+    - ECS Fargate application services
+    - RDS PostgreSQL
+    - S3 evidence store with object integrity hashes
+    - AWS KMS
+    - CloudTrail and GuardDuty
+    - IAM Identity Center
+    - Agent orchestrator and MCP gateway
+    - GitHub Actions + Terraform modules
+  subserviceOrgs:
+    - name: Amazon Web Services
+      method: Carve-out
+      services: Compute, storage, database, KMS, identity, logging
+    - name: Frontier Model Provider (fictitious)
+      method: Carve-out
+      services: Hosted large language model inference for the GRC agent

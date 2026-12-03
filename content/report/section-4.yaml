@@ -1,0 +1,9 @@
+id: section-4
+title: Section 4 — Trust Services Criteria, Controls, Tests, and Results
+body: |
+  This section presents the applicable Security common criteria from the proposed 2027 Trust Services Criteria, the related Praeparo controls, the tests performed by the service auditor, and the results of those tests.
+
+  Fully evidenced controls include interactive evidence artifacts in this lab. Other controls are listed with mapping and design intent; detailed sampling packages may be expanded in later lab iterations.
+
+  **Examination period:** January 1, 2028 – June 30, 2028  
+  **Category:** Security only (Availability, Confidentiality, and AIUC-1 are out of scope for this report)

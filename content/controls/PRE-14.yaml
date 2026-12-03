@@ -1,0 +1,11 @@
+id: PRE-14
+title: "Acquired software and model update review"
+description: >-
+  Third-party packages and model provider updates are reviewed before production rollout.
+owner: "AppSec"
+frequency: "Per update"
+type: preventive
+status: operating
+maps:
+  soc2:
+    - CC7.2

@@ -1,0 +1,24 @@
+id: EV-GH-PR-01
+title: Infrastructure pull request approval
+sourceSystem: GitHub
+collectedAt: 2028-03-18T16:28:01Z
+hash: sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789
+kind: github-pr
+summary: PR #842 with required reviews and terraform plan check before merge to main.
+body: |
+  repository: praeparo/infra
+  pull_request: 842
+  title: "feat(gd): publish GuardDuty findings to security-logging"
+  author: j.ortiz
+  base: main
+  required_checks:
+    - terraform-plan (pass)
+    - tflint (pass)
+    - checkov (pass)
+  reviews:
+    - reviewer: a.nguyen
+      state: APPROVED
+      submitted_at: 2028-03-18T16:21:10Z
+  merged_by: a.nguyen
+  merged_at: 2028-03-18T16:27:58Z
+  environment_approval: production (approved by platform-oncall)

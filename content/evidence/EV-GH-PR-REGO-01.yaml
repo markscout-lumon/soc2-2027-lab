@@ -1,0 +1,25 @@
+id: EV-GH-PR-REGO-01
+title: Rego policy pull request
+sourceSystem: GitHub
+collectedAt: 2028-05-03T10:15:09Z
+hash: sha256:0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20
+kind: github-pr
+summary: Agent-authored PR adding S3 CMK Rego with human approval and passing policy tests.
+body: |
+  repository: praeparo/customer-acme-policies
+  pull_request: 128
+  title: "policy: require S3 bucket CMK encryption"
+  author: agent:praeparo-grc
+  opened_via: agent-orchestrator
+  files:
+    - policies/s3_cmk.rego
+    - policies/s3_cmk_test.rego
+  checks:
+    - opa-test (pass)
+    - rego-fmt (pass)
+  reviews:
+    - reviewer: m.chen
+      state: APPROVED
+      submitted_at: 2028-05-03T10:12:44Z
+  merged_by: m.chen
+  merged_at: 2028-05-03T10:14:50Z

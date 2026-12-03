@@ -1,0 +1,11 @@
+id: PRE-19
+title: "Rego policy testing before proposal"
+description: >-
+  Rego policies are unit-tested against sample configurations before the agent opens a proposal PR.
+owner: "GRC Engineering"
+frequency: "Per change"
+type: detective
+status: operating
+maps:
+  soc2:
+    - CC7.3
