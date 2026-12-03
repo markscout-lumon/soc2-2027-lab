@@ -1,11 +1,22 @@
 "use client";
 
-import { List, X } from "@phosphor-icons/react";
+import { CaretDown, List, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { NAV, type NavItem } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
+
+function navKey(item: NavItem) {
+  return item.href + item.label;
+}
 
 function isActive(pathname: string, href: string) {
   if (href === "/" || href === "/criteria" || href === "/criteria/changes") {
@@ -27,17 +38,31 @@ function collectOpenKeys(items: NavItem[], pathname: string, acc: Set<string>) {
       branchContainsPath(child, pathname),
     );
     if (selfActive || childActive) {
-      acc.add(item.href + item.label);
+      acc.add(navKey(item));
       collectOpenKeys(item.children, pathname, acc);
     }
   }
   return acc;
 }
 
-function primaryHref(item: NavItem) {
-  if (item.href === "/lab") return "/";
-  if (item.href === "/report") return "/report/cover";
-  return item.href;
+function sectionIsActive(item: NavItem, pathname: string) {
+  if (item.href === "/lab") {
+    return (
+      pathname === "/" ||
+      [
+        "/controls",
+        "/frameworks",
+        "/policies",
+        "/evidence",
+        "/agent",
+        "/integrations",
+      ].some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+    );
+  }
+  if (item.href === "/report") {
+    return pathname.startsWith("/report");
+  }
+  return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
 function Chevron({ open }: { open: boolean }) {
@@ -61,29 +86,68 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+function useOpenKeys(pathname: string, scopeItems: NavItem[]) {
+  const requiredOpen = useMemo(
+    () => collectOpenKeys(scopeItems, pathname, new Set()),
+    [pathname, scopeItems],
+  );
+  const [manual, setManual] = useState<Record<string, boolean>>({});
+  const [pathSeen, setPathSeen] = useState(pathname);
+
+  if (pathSeen !== pathname) {
+    setPathSeen(pathname);
+    setManual((prev) => {
+      const next = { ...prev };
+      for (const key of requiredOpen) {
+        delete next[key];
+      }
+      return next;
+    });
+  }
+
+  const openKeys = useMemo(() => {
+    const keys = new Set(requiredOpen);
+    for (const [key, value] of Object.entries(manual)) {
+      if (value) keys.add(key);
+      else keys.delete(key);
+    }
+    return keys;
+  }, [manual, requiredOpen]);
+
+  const onToggle = (key: string) => {
+    const currentlyOpen = openKeys.has(key);
+    setManual((prev) => ({ ...prev, [key]: !currentlyOpen }));
+  };
+
+  return { openKeys, onToggle };
+}
+
 function NavBranch({
   items,
   depth = 0,
   openKeys,
   onToggle,
   onNavigate,
+  treatRootAsLinks = false,
 }: {
   items: NavItem[];
   depth?: number;
   openKeys: Set<string>;
   onToggle: (key: string) => void;
   onNavigate?: () => void;
+  /** In dropdowns, top-level children are links/rows, not pure group headers. */
+  treatRootAsLinks?: boolean;
 }) {
   const pathname = usePathname();
 
   return (
     <ul className={depth === 0 ? "nav-root" : "nav-nested"} data-depth={depth}>
       {items.map((item) => {
-        const key = item.href + item.label;
+        const key = navKey(item);
         const hasChildren = Boolean(item.children?.length);
         const open = hasChildren ? openKeys.has(key) : false;
         const active = isActive(pathname, item.href);
-        const pureGroup = hasChildren && depth === 0;
+        const pureGroup = hasChildren && depth === 0 && !treatRootAsLinks;
 
         return (
           <li key={key}>
@@ -142,6 +206,7 @@ function NavBranch({
                   openKeys={openKeys}
                   onToggle={onToggle}
                   onNavigate={onNavigate}
+                  treatRootAsLinks={treatRootAsLinks}
                 />
               </div>
             ) : null}
@@ -152,46 +217,115 @@ function NavBranch({
   );
 }
 
-export function SiteNav() {
+function NavTree({
+  items,
+  onNavigate,
+  treatRootAsLinks = false,
+}: {
+  items: NavItem[];
+  onNavigate?: () => void;
+  treatRootAsLinks?: boolean;
+}) {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const requiredOpen = useMemo(
-    () => collectOpenKeys(NAV, pathname, new Set()),
-    [pathname],
+  const { openKeys, onToggle } = useOpenKeys(pathname, items);
+
+  return (
+    <NavBranch
+      items={items}
+      openKeys={openKeys}
+      onToggle={onToggle}
+      onNavigate={onNavigate}
+      treatRootAsLinks={treatRootAsLinks}
+    />
   );
-  const [manual, setManual] = useState<Record<string, boolean>>({});
-  const [pathSeen, setPathSeen] = useState(pathname);
+}
 
-  if (pathSeen !== pathname) {
-    setPathSeen(pathname);
-    setMenuOpen(false);
-    setManual((prev) => {
-      const next = { ...prev };
-      for (const key of requiredOpen) {
-        delete next[key];
-      }
-      return next;
-    });
-  }
-
-  const openKeys = useMemo(() => {
-    const keys = new Set(requiredOpen);
-    for (const [key, value] of Object.entries(manual)) {
-      if (value) keys.add(key);
-      else keys.delete(key);
-    }
-    return keys;
-  }, [manual, requiredOpen]);
-
-  const onToggle = (key: string) => {
-    const currentlyOpen = openKeys.has(key);
-    setManual((prev) => ({ ...prev, [key]: !currentlyOpen }));
-  };
+function PrimaryDropdown({
+  item,
+  open,
+  onOpenChange,
+}: {
+  item: NavItem;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const pathname = usePathname();
+  const panelId = useId();
+  const rootRef = useRef<HTMLLIElement>(null);
+  const active = sectionIsActive(item, pathname);
+  const children = item.children ?? [];
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!open) return;
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        onOpenChange(false);
+      }
+    };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") onOpenChange(false);
+    };
+    window.addEventListener("mousedown", onPointer);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onPointer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onOpenChange]);
+
+  return (
+    <li
+      ref={rootRef}
+      className={open ? "nav-dropdown is-open" : "nav-dropdown"}
+    >
+      <button
+        type="button"
+        className={
+          active || open
+            ? "nav-dropdown-trigger is-active"
+            : "nav-dropdown-trigger"
+        }
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-haspopup="menu"
+        onClick={() => onOpenChange(!open)}
+      >
+        <span>{item.label}</span>
+        <CaretDown
+          className={open ? "nav-dropdown-caret is-open" : "nav-dropdown-caret"}
+          size={14}
+          weight="bold"
+          aria-hidden="true"
+        />
+      </button>
+      {open ? (
+        <div id={panelId} className="nav-dropdown-panel" role="menu">
+          <div className="nav-dropdown-panel-inner">
+            <NavTree
+              items={children}
+              treatRootAsLinks
+              onNavigate={() => onOpenChange(false)}
+            />
+          </div>
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+function MobilePanel({
+  open,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -199,7 +333,56 @@ export function SiteNav() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [open, onClose]);
+
+  return (
+    <>
+      <div
+        className={open ? "nav-overlay is-open" : "nav-overlay"}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside
+        id="site-nav-panel"
+        className={open ? "nav-panel is-open" : "nav-panel"}
+        aria-hidden={!open}
+        inert={!open ? true : undefined}
+      >
+        <div className="nav-panel-head">
+          <h2 className="nav-panel-title">Browse the lab</h2>
+          <button
+            type="button"
+            className="nav-panel-close"
+            aria-label="Close menu"
+            onClick={onClose}
+          >
+            <X size={18} weight="regular" aria-hidden="true" />
+          </button>
+        </div>
+        {children}
+        <div className="nav-panel-foot">
+          <ThemeToggle />
+          <p className="muted text-sm" style={{ margin: "16px 0 0" }}>
+            Educational lab · Proposed 2027 TSC · Not an audit platform · Not a real
+            attestation
+          </p>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+export function SiteNav() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openSection, setOpenSection] = useState<string | null>(null);
+  const [pathSeen, setPathSeen] = useState(pathname);
+
+  if (pathSeen !== pathname) {
+    setPathSeen(pathname);
+    setMenuOpen(false);
+    setOpenSection(null);
+  }
 
   return (
     <>
@@ -211,29 +394,16 @@ export function SiteNav() {
           </Link>
 
           <ul className="site-nav-primary" aria-label="Primary">
-            {NAV.map((item) => {
-              const href = primaryHref(item);
-              const active =
-                item.href === "/lab"
-                  ? pathname === "/" ||
-                    ["/controls", "/frameworks", "/policies", "/evidence", "/agent", "/integrations"].some(
-                      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-                    )
-                  : item.href === "/report"
-                    ? pathname.startsWith("/report")
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={href}
-                    className={active ? "is-active" : undefined}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+            {NAV.map((item) => (
+              <PrimaryDropdown
+                key={navKey(item)}
+                item={item}
+                open={openSection === navKey(item)}
+                onOpenChange={(next) =>
+                  setOpenSection(next ? navKey(item) : null)
+                }
+              />
+            ))}
           </ul>
 
           <div className="site-header-actions">
@@ -243,7 +413,10 @@ export function SiteNav() {
               className="nav-menu-btn"
               aria-expanded={menuOpen}
               aria-controls="site-nav-panel"
-              onClick={() => setMenuOpen(true)}
+              onClick={() => {
+                setOpenSection(null);
+                setMenuOpen(true);
+              }}
             >
               <List size={18} weight="regular" aria-hidden="true" />
               <span className="nav-menu-label">Menu</span>
@@ -252,45 +425,11 @@ export function SiteNav() {
         </div>
       </header>
 
-      <div
-        className={menuOpen ? "nav-overlay is-open" : "nav-overlay"}
-        onClick={() => setMenuOpen(false)}
-        aria-hidden="true"
-      />
-
-      <aside
-        id="site-nav-panel"
-        className={menuOpen ? "nav-panel is-open" : "nav-panel"}
-        aria-hidden={!menuOpen}
-        inert={!menuOpen ? true : undefined}
-      >
-        <div className="nav-panel-head">
-          <h2 className="nav-panel-title">Browse the lab</h2>
-          <button
-            type="button"
-            className="nav-panel-close"
-            aria-label="Close menu"
-            onClick={() => setMenuOpen(false)}
-          >
-            <X size={18} weight="regular" aria-hidden="true" />
-          </button>
-        </div>
+      <MobilePanel open={menuOpen} onClose={() => setMenuOpen(false)}>
         <nav aria-label="Lab sections">
-          <NavBranch
-            items={NAV}
-            openKeys={openKeys}
-            onToggle={onToggle}
-            onNavigate={() => setMenuOpen(false)}
-          />
+          <NavTree items={NAV} onNavigate={() => setMenuOpen(false)} />
         </nav>
-        <div className="nav-panel-foot">
-          <ThemeToggle />
-          <p className="muted text-sm" style={{ margin: "16px 0 0" }}>
-            Educational lab · Proposed 2027 TSC · Not an audit platform · Not a real
-            attestation
-          </p>
-        </div>
-      </aside>
+      </MobilePanel>
     </>
   );
 }
