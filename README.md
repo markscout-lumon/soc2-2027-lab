@@ -1,21 +1,22 @@
 # SOC 2 2027 Lab
 
-Interactive **open-source portfolio lab**: a Drata/Vanta-style GRC platform plus a dense mock **SOC 2 Type 2** report. A fictitious company (**praeparo** in the content) is the examination example only — not product branding.
+Interactive **open-source portfolio lab** for studying the **proposed 2027 SOC 2 Trust Services Criteria** and **Description Criteria**. Includes downloadable markdown for agents, notes on major differences from the 2017 editions, and a clearly labeled mock Type 2 narrative for a fictitious company (**praeparo** in the content).
 
-- **In scope:** Security (proposed 2027 Trust Services Criteria)
-- **Coming soon:** Availability, Confidentiality, AIUC-1
+**This is not an audit platform, compliance console, or GRC SaaS product.**
 
-> This is **not** a real attestation. Criterion identifiers follow secondary summaries of the AICPA October 2026 exposure draft and may change when the criteria are finalized.
+- **Criteria reference:** proposed 2027 TSC (Security CC) + Description Criteria
+- **Changes:** 2017 → proposed 2027 summaries from the redlined drafts
+- **Downloads:** `/downloads/*.md` for clankers and offline use
+- **Lab example / mock report:** optional teaching narrative (Security); Availability, Confidentiality, AIUC-1 coming soon
 
-Live demo (after Cloudflare deploy): [soc2-2027-lab.pages.dev](https://soc2-2027-lab.pages.dev)  
+> This is **not** a real attestation. Criterion text follows the AICPA exposure drafts (TSC dated October 27, 2026; Description Criteria dated November 16, 2026) and may change when finalized. Reproduction is for reviewing, analyzing, and discussing the drafts, with attribution to the AICPA. Not an official AICPA publication. Not for sale.
+
+Live demo (after Cloudflare deploy): [soc2.markjanowski.dev](https://soc2.markjanowski.dev)  
 Portfolio: [markjanowski.dev](https://markjanowski.dev)
 
 ## Why this exists
 
-Show how a modern GRC engineering story (AWS + Terraform + GitHub Actions OIDC + an internal evidence/policy agent) maps into:
-
-1. A day-to-day **compliance console** (controls, evidence, policies/Rego, agent activity)
-2. A **full mock report** (cover + sections 1–5) with interactive Section 4 tests and evidence
+Make the proposed 2027 criteria easy to read on the web and easy to feed to agents as markdown — then optionally show how a mock Type 2 package can cite them.
 
 Suggestions and PRs are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -23,7 +24,7 @@ Suggestions and PRs are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 - Next.js (App Router) + TypeScript + Tailwind CSS v4
 - Content in `content/**` (YAML, markdown, Rego)
-- Static export → Cloudflare Pages (`out/`)
+- Static export → Cloudflare Workers (`out/`)
 
 ## Develop
 
@@ -38,25 +39,4 @@ npm run build   # static site → out/
 
 ## Open source + hosting
 
-| Piece | Where |
-| --- | --- |
-| Source | Public GitHub repo (you) |
-| Site | Cloudflare Pages, build from `main` |
-| License | [MIT](./LICENSE) |
-
-Step-by-step: **[DEPLOY.md](./DEPLOY.md)** (GitHub → Cloudflare Pages connect).
-
-## Content map
-
-| Path | Purpose |
-| --- | --- |
-| `content/company.yaml` | Company + examination metadata |
-| `content/criteria/soc2-2027.yaml` | Proposed 2027 CC1–CC8 |
-| `content/controls/PRE-*.yaml` | Control library |
-| `content/evidence/*.yaml` | Evidence artifacts |
-| `content/report/*.yaml` | Cover + sections 1–5 |
-| `content/policies/` · `content/rego/` | Policies and Rego samples |
-
-## License
-
-MIT © Mark Janowski
+See [DEPLOY.md](./DEPLOY.md) and [LICENSE](./LICENSE).

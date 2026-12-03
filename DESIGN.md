@@ -4,7 +4,7 @@
 
 ## World
 
-Operate-mode portfolio lab. Calm ink-on-paper compliance product with precise type, tabular data, and restrained teal accent. Feels like a real GRC console that happens to live in a portfolio — not a SaaS marketing page and not a branded product launch for the fictitious exam company. Ships light and dark themes that keep the same material language (paper, surface, hairline rules).
+Operate-mode portfolio lab and criteria reference. Calm ink-on-paper educational UI with precise type, tabular data, and restrained teal accent. Reads as a reference reader plus an optional mock narrative — not an audit/compliance SaaS product and not a branded launch for the fictitious exam company. Ships light and dark themes that keep the same material language (paper, surface, hairline rules).
 
 ## Color
 
@@ -65,7 +65,8 @@ Scale: 12 / 14 / 16 / 18 / 20 / 28. Page titles ~1.75rem / 600 with slight posit
 
 ## Components
 
-- Left rail with nested Platform / Report groups; independent collapsible sections (Platform, Frameworks, Report, Section 4) with SVG chevrons; ancestors of the active route auto-expand
+- Left rail with Criteria / Lab example / Mock report groups; independent collapsible sections with SVG chevrons; ancestors of the active route auto-expand
+- Criteria documents rendered like a cleaner exposure-draft reader (`doc` surface) with downloadable `.md` counterparts
 - Theme toggle in the sidebar footer (System → Light → Dark)
 - Status chips: Pass, Deviation, Coming soon, Not tested
 - Dense data tables for controls and Section 4

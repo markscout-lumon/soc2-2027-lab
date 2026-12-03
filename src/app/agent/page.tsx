@@ -9,7 +9,7 @@ export default function AgentPage() {
     <div className="stack">
       <PageHeader
         title="Agent activity"
-        description="Telemetry of what the GRC agent did — evidence pulls, Rego PRs, and human approvals. Doubles as illustrative evidence for PRE-11 and PRE-17."
+        description="Telemetry of what the example lab agent did — evidence pulls, Rego PRs, and human approvals. Doubles as illustrative evidence for PRE-11 and PRE-17."
       />
       <table className="data-table">
         <thead>
