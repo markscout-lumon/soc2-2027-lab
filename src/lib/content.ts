@@ -2,23 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import {
-  AgentEventSchema,
   CompanySchema,
   ControlSchema,
   CriteriaFileSchema,
   EvidenceSchema,
-  IntegrationSchema,
   PolicyMetaSchema,
   RegoMetaSchema,
   ReportSectionSchema,
-  type AgentEvent,
   type Company,
   type Control,
   type CriteriaCategory,
   type CriteriaFile,
   type Criterion,
   type Evidence,
-  type Integration,
   type PolicyMeta,
   type RegoMeta,
   type ReportSection,
@@ -138,20 +134,6 @@ export function readPolicyMarkdown(fileName: string): string {
 
 export function readRego(relativePath: string): string {
   return fs.readFileSync(path.join(ROOT, "policies", relativePath), "utf8");
-}
-
-export function getAgentEvents(): AgentEvent[] {
-  const data = readYamlFile<{ events: unknown[] }>(
-    path.join(ROOT, "agent-activity.yaml"),
-  );
-  return data.events.map((e) => AgentEventSchema.parse(e));
-}
-
-export function getIntegrations(): Integration[] {
-  const data = readYamlFile<{ integrations: unknown[] }>(
-    path.join(ROOT, "integrations.yaml"),
-  );
-  return data.integrations.map((i) => IntegrationSchema.parse(i));
 }
 
 export function getSeriesList(): string[] {

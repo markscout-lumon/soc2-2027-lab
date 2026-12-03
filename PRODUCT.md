@@ -35,7 +35,7 @@ Portfolio operate/read hybrid: denser than a blog post, closer to a reference in
 
 - Criteria lists for all five Trust Services Categories
 - Change notes with firm takeaways (Baker Tilly, HBK, Crowe, Deloitte Tohmatsu public write-ups)
-- Lab example library (controls, evidence, policies, agent log) for the fictitious company
+- Lab example library (controls, evidence, policies) for the fictitious company
 - Mock Type 2 report (cover + sections 1–5)
 
 ## Constraints

@@ -2,12 +2,11 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { StatusBadge } from "@/components/StatusBadge";
-import { getAgentEvents, getCompany, overviewStats } from "@/lib/content";
+import { getCompany, overviewStats } from "@/lib/content";
 
 export default function OverviewPage() {
   const company = getCompany();
   const stats = overviewStats();
-  const events = getAgentEvents().slice(0, 4);
 
   return (
     <div className="stack">
@@ -99,51 +98,6 @@ export default function OverviewPage() {
             <Link href="/report/cover">mock SOC 2 report</Link>, or browse the{" "}
             <Link href="/controls">example control library</Link>.
           </p>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="stack-sm">
-          <div className="section-head">
-            <h2 className="section-title">Recent agent activity</h2>
-            <Link href="/agent" className="text-sm">
-              View all activity
-            </Link>
-          </div>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>When</th>
-                <th>Actor</th>
-                <th>Action</th>
-                <th>Controls</th>
-              </tr>
-            </thead>
-            <tbody>
-              {events.map((e) => (
-                <tr key={e.id}>
-                  <td className="mono text-sm">{e.at}</td>
-                  <td className="mono text-sm">{e.actor}</td>
-                  <td>
-                    <div>{e.action}</div>
-                    <div className="muted text-sm">{e.detail}</div>
-                  </td>
-                  <td>
-                    {(e.relatedControlIds ?? []).map((id) => (
-                      <Link
-                        key={id}
-                        href={`/controls/${id}`}
-                        className="mono text-sm"
-                        style={{ marginRight: "0.5rem" }}
-                      >
-                        {id}
-                      </Link>
-                    ))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </section>
       </Reveal>
 

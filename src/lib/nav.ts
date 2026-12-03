@@ -41,8 +41,6 @@ export const NAV: NavItem[] = [
       },
       { href: "/policies", label: "Policies" },
       { href: "/evidence", label: "Evidence" },
-      { href: "/agent", label: "Agent activity" },
-      { href: "/integrations", label: "Integrations" },
     ],
   },
   {

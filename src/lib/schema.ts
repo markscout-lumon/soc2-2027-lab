@@ -119,24 +119,6 @@ export const RegoMetaSchema = z.object({
   lastPr: z.string(),
 });
 
-export const AgentEventSchema = z.object({
-  id: z.string(),
-  at: z.string(),
-  actor: z.string(),
-  action: z.string(),
-  detail: z.string(),
-  relatedControlIds: z.array(z.string()).optional(),
-});
-
-export const IntegrationSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  status: z.enum(["connected", "degraded", "disconnected"]),
-  scope: z.string(),
-  auth: z.string(),
-  lastSync: z.string(),
-});
-
 export type Criterion = z.infer<typeof CriterionSchema>;
 export type CriteriaCategory = z.infer<typeof CriteriaCategorySchema>;
 export type CriteriaFile = z.infer<typeof CriteriaFileSchema>;
@@ -146,5 +128,3 @@ export type Company = z.infer<typeof CompanySchema>;
 export type ReportSection = z.infer<typeof ReportSectionSchema>;
 export type PolicyMeta = z.infer<typeof PolicyMetaSchema>;
 export type RegoMeta = z.infer<typeof RegoMetaSchema>;
-export type AgentEvent = z.infer<typeof AgentEventSchema>;
-export type Integration = z.infer<typeof IntegrationSchema>;
