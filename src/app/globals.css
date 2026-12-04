@@ -810,7 +810,6 @@ a:hover {
 
 .criteria-list-summary {
   margin: 0;
-  max-width: var(--measure);
   color: var(--muted);
   font-size: 14px;
   line-height: 22px;
@@ -819,7 +818,6 @@ a:hover {
 
 .callout-copy {
   margin: 0;
-  max-width: var(--measure);
   line-height: 22px;
 }
 
@@ -842,7 +840,6 @@ a:hover {
 
 .category-card-copy {
   margin: 0;
-  max-width: 42ch;
   line-height: 22px;
   flex: 1;
 }
@@ -1283,6 +1280,8 @@ a:hover {
 }
 
 .doc-meta-banner {
+  width: fit-content;
+  max-width: min(100%, var(--measure));
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
