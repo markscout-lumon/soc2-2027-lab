@@ -1,0 +1,37 @@
+id: CA-2
+title: Internal Audit
+nistFamily: CA
+language: >-
+  The entity's internal audit function evaluates the design and operating
+  effectiveness of controls at least annually in accordance with a risk-based
+  internal audit plan.
+owner: Head of Internal Audit
+frequency: Annual
+type: detective
+status: operating
+labels:
+  - monitoring
+  - audit
+  - assurance
+maps:
+  soc2:
+    - CC4.1
+auditorTest: >-
+  Inspected the risk-based internal audit plan and a sample of internal audit
+  reports covering the period; verified assessments of design and operating
+  effectiveness were completed at least annually.
+evidence:
+  - kind: document
+    title: Internal audit plan and internal audit reports
+    summary: >-
+      Fictitious annual internal audit plan and excerpted report for the lab.
+      (NIST CA-2 Control Assessments.)
+    body: |
+      PRAEPARO AI, INC. — INTERNAL AUDIT PLAN FY2026 (SAMPLE)
+
+      Risk-based scope: access, change, monitoring, vendor, risk assessment
+      Cadence: annual SOC-relevant cycle + targeted reviews
+      Owner: Head of Internal Audit
+
+      Sample report: CC access controls — design & OE tested Q2 2026
+      Result: 1 Medium finding (timely access removal); remediation tracked
