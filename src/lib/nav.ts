@@ -46,10 +46,7 @@ export const NAV: NavItem[] = [
     href: "/report",
     label: "Mock report",
     children: [
-      { href: "/report/cover", label: "Cover" },
-      { href: "/report/section-1", label: "Section 1 Opinion" },
-      { href: "/report/section-2", label: "Section 2 Assertion" },
-      { href: "/report/section-3", label: "Section 3 Description" },
+      { href: "/report/section-3", label: "System description" },
       {
         href: "/report/section-4",
         label: "Section 4 Tests",
@@ -64,7 +61,6 @@ export const NAV: NavItem[] = [
           { href: "/report/section-4/CC8", label: "CC8 Vendor management" },
         ],
       },
-      { href: "/report/section-5", label: "Section 5 Other" },
     ],
   },
 ];
