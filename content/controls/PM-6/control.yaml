@@ -15,6 +15,7 @@ labels:
 maps:
   soc2:
     - CC3.3
+    - CC4.1
 auditorTest: >-
   Inspected KRI / control-performance reporting for the period and verified
   evidence that management reviewed the metrics at least quarterly.
@@ -23,7 +24,8 @@ evidence:
     title: KRI dashboard or report and evidence of management review
     summary: >-
       Fictitious quarterly KRI pack with management review acknowledgment for
-      the lab. (NIST PM-6 Measures of Performance.)
+      the lab. Dual-mapped to CC3.3 and CC4.1. (NIST PM-6 Measures of
+      Performance.)
     body: |
       PRAEPARO AI, INC. — Q2 2026 KRI PACK (SAMPLE)
 

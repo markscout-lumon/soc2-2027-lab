@@ -1,0 +1,41 @@
+id: CA-5
+title: Audit Finding Remediation
+nistFamily: CA
+language: >-
+  The entity logs deficiencies identified through internal and external audits
+  with an owner, severity, and remediation due date, and tracks them to closure.
+  Open findings and remediation status are reported to management and the
+  governance committee at least annually.
+owner: Head of Security
+frequency: Ongoing; Annual reporting
+type: detective
+status: operating
+labels:
+  - monitoring
+  - findings
+  - remediation
+maps:
+  soc2:
+    - CC4.1
+auditorTest: >-
+  Inspected the finding tracker for owner, severity, and due-date fields and
+  verified a sample of closed items had closure evidence; confirmed open
+  findings and remediation status were reported to management and the
+  governance committee at least annually.
+evidence:
+  - kind: document
+    title: Finding tracker with owners, due dates, and closure evidence; governance committee reporting and meeting minutes
+    summary: >-
+      Fictitious POA&M / finding tracker excerpt and governance reporting for
+      the lab. (NIST CA-5 Plan of Action and Milestones.)
+    body: |
+      PRAEPARO AI, INC. — AUDIT FINDING TRACKER (SAMPLE)
+
+      FIND-2026-014 | Medium | Access removal SLA
+      Owner: IT Ops Lead | Due: 2026-05-30 | Closed: 2026-05-22
+      Closure: ticket #4821 + sample re-test
+
+      FIND-2026-021 | Low | KRI threshold documentation
+      Owner: Head of Security | Due: 2026-08-15 | Open
+
+      Governance committee: findings status reported 2026-07-18 (minutes on file)
