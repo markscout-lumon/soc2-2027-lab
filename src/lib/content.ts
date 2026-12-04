@@ -66,6 +66,7 @@ export function getCriteria(options?: {
       series.criteria.map((criterion) => ({
         id: criterion.id,
         title: criterion.title,
+        summary: criterion.summary,
         series: series.id,
         seriesTitle: series.title,
         categoryId: category.id,
@@ -83,6 +84,7 @@ export function getAllCriteria(): Criterion[] {
       series.criteria.map((criterion) => ({
         id: criterion.id,
         title: criterion.title,
+        summary: criterion.summary,
         series: series.id,
         seriesTitle: series.title,
         categoryId: category.id,

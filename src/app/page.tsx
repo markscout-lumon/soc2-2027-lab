@@ -20,8 +20,8 @@ export default function OverviewPage() {
           <div>
             <p className="doc-meta-kicker">Start with the criteria</p>
             <p className="muted text-sm" style={{ margin: 0, maxWidth: "65ch" }}>
-              Browse identifier lists for all five Trust Services Categories, then read
-              the 2017→2027 change notes. This lab does not host full AICPA draft text.
+              Browse criterion statements for all five Trust Services Categories, then
+              read the 2017→2027 change notes. Points of focus are explained, not listed.
             </p>
           </div>
           <div className="start-strip-actions">
