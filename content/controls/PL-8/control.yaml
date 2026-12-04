@@ -1,0 +1,35 @@
+id: PL-8
+title: Data Flow Documentation
+nistFamily: PL
+language: >-
+  The entity documents internal and external data flows for the system and
+  reviews them at least annually and when significant changes occur.
+owner: Platform Engineering
+frequency: Annual; Event-driven
+type: preventive
+status: operating
+labels:
+  - architecture
+  - data-flow
+  - documentation
+maps:
+  soc2:
+    - CC2.1
+auditorTest: >-
+  Inspected current data-flow / architecture diagrams for internal and external
+  flows, confirmed a review within the annual cycle, and checked that
+  significant system changes in the period triggered an update or review.
+evidence:
+  - kind: document
+    title: Data flow diagrams with review dates
+    summary: >-
+      Fictitious data-flow diagram index with annual and change-driven review
+      dates for the lab. (NIST PL-8 Security and Privacy Architectures.)
+    body: |
+      PRAEPARO AI, INC. — DATA FLOW DOCUMENTATION (SAMPLE)
+
+      Diagrams: ingress (API/CDN) → app tier → data stores; egress to email,
+      billing, and analytics subprocessors.
+
+      Last annual review: 2026-05-15
+      Change-driven update: 2026-08-02 (new analytics connector)

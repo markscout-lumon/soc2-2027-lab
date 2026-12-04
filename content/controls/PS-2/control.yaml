@@ -2,34 +2,38 @@ id: PS-2
 title: Job Descriptions
 nistFamily: PS
 language: >-
-  The entity maintains job descriptions that define responsibilities and
-  required competencies for roles, and reviews those descriptions periodically.
+  The entity maintains job descriptions that define responsibilities, including
+  security responsibilities, and required competencies for roles, communicates
+  them to personnel at hire and upon role change, and reviews them periodically.
 owner: People Operations
-frequency: Periodic
+frequency: At hire; Event-driven; Periodic
 type: preventive
 status: operating
 labels:
   - hr
   - roles
   - competence
+  - communication
 maps:
   soc2:
     - CC1.2
+    - CC2.2
 auditorTest: >-
-  Inspected the job description repository for in-scope roles, confirmed
-  documented responsibilities and competency requirements, and verified periodic
-  review dates within the entity’s review cycle.
+  Inspected the job description repository for in-scope roles (including
+  security responsibilities and competencies), verified periodic review dates,
+  and sampled personnel to confirm descriptions were communicated at hire and
+  upon role change.
 evidence:
   - kind: document
-    title: Job description repository with review dates
+    title: Job description repository with review dates and communication evidence
     summary: >-
-      Fictitious job-description index showing role, owner, and last review date
-      for sampled positions.
+      Fictitious job-description index with review dates plus sample
+      acknowledgment that role descriptions were provided at hire or role change.
     body: |
       PRAEPARO AI, INC. — JOB DESCRIPTION INDEX (SAMPLE)
 
-      Role                      Owner     Last reviewed
-      ------------------------  --------  -------------
-      Platform Engineer         Eng Mgr   2026-04-12
-      Security Engineer         CISO      2026-03-02
-      Compliance Analyst        HoC       2026-05-20
+      Role                      Security duties noted  Last reviewed  Communicated
+      ------------------------  ---------------------  -------------  ------------
+      Platform Engineer         Yes                    2026-04-12     At hire
+      Security Engineer         Yes                    2026-03-02     At hire
+      Compliance Analyst        Yes                    2026-05-20     Role change

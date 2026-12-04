@@ -1,38 +1,39 @@
 id: PL-1
-title: Code of Conduct
+title: Information Security Policies
 nistFamily: PL
 language: >-
-  The entity documents a Code of Conduct that defines expectations for integrity
-  and ethical values and reviews the Code at least annually.
-owner: Head of Compliance
+  The entity documents an information security policy set, with supporting
+  procedures for key processes, that management approves and reviews at least
+  annually; publishes the policies where personnel can access them; and notifies
+  personnel of significant updates.
+owner: Head of Security
 frequency: Annual
 type: preventive
 status: operating
 labels:
-  - conduct
   - policy
-  - hr
+  - communication
 maps:
   soc2:
-    - CC1.1
+    - CC2.1
+    - CC2.2
 auditorTest: >-
-  Inspected the approved Code of Conduct, confirmed a documented review within
-  the examination period (or since the prior annual cycle), and verified version
-  history or change control for the policy document.
+  Inspected the approved information security policy set and supporting
+  procedures, confirmed annual review and approval, verified policies are
+  published in an accessible location, and inspected evidence of notification
+  for significant updates during the period.
 evidence:
   - kind: document
-    title: Approved Code of Conduct with version history and approval sign-off
+    title: Approved policy set with version history and review sign-off
     summary: >-
-      Fictitious policy artifact showing the current Code of Conduct, version
-      history, and management approval record for the lab.
+      Fictitious infosec policy index with version history, approval, and portal
+      publication note for the lab.
     body: |
-      PRAEPARO AI, INC. — CODE OF CONDUCT (SAMPLE)
+      PRAEPARO AI, INC. — INFORMATION SECURITY POLICY SET (SAMPLE)
 
-      Version: 2026.1
-      Effective: 2026-01-15
-      Last reviewed: 2026-01-10
-      Approved by: COO
+      Policies: Access Control, Change Management, Incident Response, Acceptable
+      Use, Data Classification (supporting procedures linked).
 
-      Personnel are expected to act with integrity and ethical conduct, protect
-      company and customer information, and report suspected violations through
-      designated channels.
+      Version: 2026.1 | Approved: Head of Security / COO | Reviewed: 2026-01-20
+      Published: https://intranet.praeparo.example/policies
+      Last significant-update notice: 2026-01-21 (all-hands + Slack #security)

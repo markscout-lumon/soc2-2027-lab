@@ -1,0 +1,38 @@
+id: CM-8
+title: System Component Inventory
+nistFamily: CM
+language: >-
+  The entity maintains an inventory of system components, including
+  infrastructure, software, cloud resources, and endpoints, and reviews it
+  periodically for completeness and accuracy.
+owner: Platform Engineering
+frequency: Periodic
+type: detective
+status: operating
+labels:
+  - inventory
+  - assets
+  - cloud
+maps:
+  soc2:
+    - CC2.1
+auditorTest: >-
+  Obtained the system component inventory export, confirmed coverage of
+  infrastructure, software, cloud resources, and endpoints in scope, and
+  inspected evidence of a periodic completeness and accuracy review.
+evidence:
+  - kind: document
+    title: Asset inventory export and review evidence
+    summary: >-
+      Fictitious CMDB/cloud inventory export with a periodic review sign-off for
+      the lab.
+    body: |
+      PRAEPARO AI, INC. — SYSTEM COMPONENT INVENTORY (SAMPLE)
+
+      Sources: AWS Config, endpoint MDM, SaaS catalog
+      Reviewed: 2026-Q2 | Owner: Platform Engineering
+
+      Sample rows:
+      i-0abc123   ec2   prod-api
+      bucket-logs s3    logging
+      laptop-042  mdm   engineering
