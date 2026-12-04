@@ -1,0 +1,45 @@
+id: RA-3
+title: Risk Assessment
+nistFamily: RA
+language: >-
+  The entity performs a risk assessment at least annually that identifies internal
+  and external threats, including fraud, insider threats, and risks introduced
+  by AI components (such as training data manipulation, data poisoning, prompt
+  manipulation, adversarial inputs, model misuse, reliability, and bias), to the
+  achievement of its principal service commitments and system requirements,
+  including risks to security and, as applicable, availability, processing
+  integrity, confidentiality, and privacy. Risks are rated using defined
+  likelihood and impact criteria.
+owner: Head of Security
+frequency: Annual
+type: detective
+status: operating
+labels:
+  - risk
+  - assessment
+  - ai
+maps:
+  soc2:
+    - CC3.2
+auditorTest: >-
+  Inspected the completed annual risk assessment for identification of internal
+  and external threats (including fraud, insider, and AI-related threats),
+  coverage of applicable TSC categories, and use of defined likelihood and
+  impact ratings.
+evidence:
+  - kind: document
+    title: Completed risk assessment with threat identification and risk ratings
+    summary: >-
+      Fictitious annual risk assessment summary including AI-component threats
+      and likelihood/impact ratings for the lab.
+    body: |
+      PRAEPARO AI, INC. — ANNUAL RISK ASSESSMENT (SAMPLE)
+
+      Period: 2026
+      Method: Likelihood × Impact (1–5)
+
+      Sample risks:
+      Credential stuffing on customer auth     L4×I4 = 16
+      Insider exfil via support tooling        L2×I5 = 10
+      Prompt injection against agent tooling   L3×I4 = 12
+      Training-data poisoning (vendor model)   L2×I4 = 8
