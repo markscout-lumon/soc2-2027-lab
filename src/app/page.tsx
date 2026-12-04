@@ -25,14 +25,14 @@ export default function OverviewPage() {
             </p>
           </div>
           <div className="start-strip-actions">
-            <Link className="button-link" href="/criteria">
+            <Link className="button-link" href="/criteria/">
               Open criteria lists
             </Link>
-            <Link className="button-link" href="/criteria/changes">
+            <Link className="button-link" href="/criteria/changes/">
               Read changes from 2017
             </Link>
-            <Link href="/criteria/security" className="text-sm">
-              Security (CC) list
+            <Link href="/testing/" className="text-sm">
+              Testing Criterion
             </Link>
           </div>
         </section>
@@ -51,12 +51,12 @@ export default function OverviewPage() {
             </dd>
           </div>
           <div>
-            <dt>Fully evidenced</dt>
+            <dt>With evidence</dt>
             <dd>{stats.evidencedCount}</dd>
           </div>
           <div>
-            <dt>Deviations noted</dt>
-            <dd>{stats.deviationCount}</dd>
+            <dt>With auditor test</dt>
+            <dd>{stats.testedCount}</dd>
           </div>
         </dl>
       </Reveal>
@@ -94,59 +94,50 @@ export default function OverviewPage() {
           </dl>
           <p className="muted text-sm" style={{ margin: 0 }}>
             Start with the{" "}
-            <Link href="/criteria">proposed 2027 criteria lists</Link>, open the{" "}
-            <Link href="/report/cover">mock SOC 2 report</Link>, or browse the{" "}
-            <Link href="/controls">example control library</Link>.
+            <Link href="/criteria/">proposed 2027 criteria lists</Link>, open{" "}
+            <Link href="/testing/">Testing Criterion</Link>, or browse the{" "}
+            <Link href="/controls/">control library</Link>.
           </p>
         </section>
       </Reveal>
 
       <Reveal>
         <section className="stack-sm">
-          <h2 className="section-title">Framework status</h2>
+          <h2 className="section-title">Lab surfaces</h2>
           <table className="data-table">
             <thead>
               <tr>
-                <th>Framework</th>
+                <th>Surface</th>
                 <th>Status</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>SOC 2 Security (proposed 2027)</td>
+                <td>Testing Criterion (Security CC)</td>
                 <td>
                   <StatusBadge value="operating" label="Live" />
                 </td>
                 <td>
-                  <Link href="/frameworks/security">Open framework</Link>
+                  <Link href="/testing/">Open</Link>
                 </td>
               </tr>
               <tr>
-                <td>Availability</td>
+                <td>Control library (NIST 800-53 Rev. 5 IDs)</td>
                 <td>
-                  <StatusBadge value="soon" label="Coming soon" />
+                  <StatusBadge value="operating" label="Scaffold" />
                 </td>
                 <td>
-                  <Link href="/criteria/availability">Criteria list</Link>
-                </td>
-              </tr>
-              <tr>
-                <td>Confidentiality</td>
-                <td>
-                  <StatusBadge value="soon" label="Coming soon" />
-                </td>
-                <td>
-                  <Link href="/criteria/confidentiality">Criteria list</Link>
+                  <Link href="/controls/">Open</Link>
                 </td>
               </tr>
               <tr>
-                <td>AIUC-1</td>
+                <td>Availability / Confidentiality testing</td>
                 <td>
-                  <StatusBadge value="soon" label="Coming soon" />
+                  <StatusBadge value="soon" label="Hidden until started" />
                 </td>
                 <td>
-                  <Link href="/frameworks/aiuc-1">Preview framework</Link>
+                  <Link href="/criteria/availability/">Criteria lists</Link>
                 </td>
               </tr>
             </tbody>

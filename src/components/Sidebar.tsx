@@ -11,8 +11,14 @@ function navKey(item: NavItem) {
 }
 
 function isActive(pathname: string, href: string) {
-  if (href === "/" || href === "/criteria" || href === "/criteria/changes") {
-    return pathname === href;
+  if (
+    href === "/" ||
+    href === "/criteria" ||
+    href === "/criteria/changes" ||
+    href === "/testing" ||
+    href === "/report/section-4"
+  ) {
+    return pathname === href || pathname === `${href}/`;
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -89,7 +95,19 @@ function NavBranch({
         const hasChildren = Boolean(item.children?.length);
         const open = hasChildren ? openKeys.has(key) : false;
         const active = isActive(pathname, item.href);
+        const childActive =
+          hasChildren &&
+          (item.children?.some((child) => branchContainsPath(child, pathname)) ??
+            false);
         const pureGroup = hasChildren && depth === 0;
+        // Leaf gets the strong pill; parent of an active leaf gets a quieter mark.
+        const linkClass = [
+          "nav-link",
+          active ? "is-active" : "",
+          !active && childActive ? "is-active-parent" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
 
         return (
           <li key={key}>
@@ -104,13 +122,13 @@ function NavBranch({
                 <Chevron open={open} />
               </button>
             ) : hasChildren ? (
-              <div className={active ? "nav-row is-active" : "nav-row"}>
+              <div className="nav-row">
                 <Link
                   href={item.href}
-                  className={active ? "nav-link is-active" : "nav-link"}
+                  className={linkClass}
                   aria-current={active ? "page" : undefined}
                 >
-                  <span>{item.label}</span>
+                  <span className="nav-link-label">{item.label}</span>
                   {item.badge === "soon" ? (
                     <span className="badge badge-soon">Soon</span>
                   ) : null}
@@ -128,10 +146,10 @@ function NavBranch({
             ) : (
               <Link
                 href={item.href}
-                className={active ? "nav-link is-active" : "nav-link"}
+                className={linkClass}
                 aria-current={active ? "page" : undefined}
               >
-                <span>{item.label}</span>
+                <span className="nav-link-label">{item.label}</span>
                 {item.badge === "soon" ? (
                   <span className="badge badge-soon">Soon</span>
                 ) : null}

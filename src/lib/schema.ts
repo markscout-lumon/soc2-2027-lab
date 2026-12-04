@@ -35,45 +35,51 @@ export const CriteriaFileSchema = z.object({
   categories: z.array(CriteriaCategorySchema),
 });
 
-export const ControlTestSchema = z.object({
-  procedure: z.string(),
-  sampleSize: z.string(),
-  evidenceIds: z.array(z.string()),
-  conclusion: z.string(),
-  result: z.enum(["pass", "deviation"]),
-  deviation: z.string().optional(),
+export const ControlArtifactKindSchema = z.enum([
+  "document",
+  "terraform",
+  "rego",
+  "policy-as-code",
+  "config-snippet",
+  "screenshot",
+  "mcp-log",
+]);
+
+export const ControlArtifactSchema = z.object({
+  kind: ControlArtifactKindSchema,
+  title: z.string(),
+  summary: z.string(),
+  /** Inline body (markdown/text/code). Prefer this for lab demos. */
+  body: z.string().optional(),
+  /** Relative path inside the control folder, e.g. evidence/ack.md */
+  path: z.string().optional(),
 });
 
 export const ControlSchema = z.object({
+  /** NIST SP 800-53 Rev. 5 control ID (e.g. PL-4, AT-2). */
   id: z.string(),
   title: z.string(),
-  description: z.string(),
+  /** Control language / statement used in the lab. */
+  language: z.string(),
   owner: z.string(),
   frequency: z.string(),
   type: z.enum(["preventive", "detective"]),
   status: z.enum(["operating", "designed", "gap"]),
+  /** NIST family code (e.g. PL, AT). Derived from id when omitted. */
+  nistFamily: z.string().optional(),
+  labels: z.array(z.string()).default([]),
   maps: z.object({
     soc2: z.array(z.string()),
   }),
-  tests: z.array(ControlTestSchema).optional(),
-});
-
-export const EvidenceSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  sourceSystem: z.string(),
-  collectedAt: z.string(),
-  hash: z.string(),
-  kind: z.enum([
-    "terraform-plan",
-    "github-pr",
-    "mcp-log",
-    "screenshot",
-    "config",
-    "policy",
-  ]),
-  summary: z.string(),
-  body: z.string(),
+  /** Auditor test procedure applied to this control. */
+  auditorTest: z.string().optional(),
+  evidence: z.array(ControlArtifactSchema).default([]),
+  /** Preventive policy-as-code (e.g. OPA/Conftest policy). */
+  policyAsCode: z.string().optional(),
+  /** Rego (or similar) that tests the preventive policy. */
+  rego: z.string().optional(),
+  /** Terraform / IaC module snippet for technical controls. */
+  terraform: z.string().optional(),
 });
 
 export const CompanySchema = z.object({
@@ -105,28 +111,11 @@ export const ReportSectionSchema = z.object({
   body: z.string(),
 });
 
-export const PolicyMetaSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  owner: z.string(),
-  reviewedAt: z.string(),
-  path: z.string(),
-});
-
-export const RegoMetaSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  controlIds: z.array(z.string()),
-  path: z.string(),
-  lastPr: z.string(),
-});
-
 export type Criterion = z.infer<typeof CriterionSchema>;
 export type CriteriaCategory = z.infer<typeof CriteriaCategorySchema>;
 export type CriteriaFile = z.infer<typeof CriteriaFileSchema>;
 export type Control = z.infer<typeof ControlSchema>;
-export type Evidence = z.infer<typeof EvidenceSchema>;
+export type ControlArtifact = z.infer<typeof ControlArtifactSchema>;
+export type ControlArtifactKind = z.infer<typeof ControlArtifactKindSchema>;
 export type Company = z.infer<typeof CompanySchema>;
 export type ReportSection = z.infer<typeof ReportSectionSchema>;
-export type PolicyMeta = z.infer<typeof PolicyMetaSchema>;
-export type RegoMeta = z.infer<typeof RegoMetaSchema>;

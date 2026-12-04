@@ -1,21 +1,17 @@
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { StatusBadge } from "@/components/StatusBadge";
 
-export default function AvailabilitySoonPage() {
+export default function FrameworksAvailabilityMovedPage() {
   return (
     <div className="stack">
       <PageHeader
-        title="Availability"
-        description="Planned extension of the lab beyond Security."
+        title="Availability testing not started"
+        description="Non-Security Testing Criterion surfaces stay hidden until we begin those categories."
       />
-      <div className="coming-soon">
-        <StatusBadge value="soon" label="Coming soon" />
-        <p style={{ margin: 0, maxWidth: "55ch" }}>
-          Availability criteria and controls are intentionally deferred. The lab nav
-          structure is ready so this page can grow into a full A1 series mapping later
-          without redesigning navigation.
-        </p>
-      </div>
+      <p className="panel" style={{ margin: 0 }}>
+        See the <Link href="/criteria/availability/">Availability criteria list</Link>{" "}
+        for now, or return to <Link href="/testing/">Security Testing Criterion</Link>.
+      </p>
     </div>
   );
 }

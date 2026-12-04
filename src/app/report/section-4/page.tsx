@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Prose } from "@/components/Prose";
-import { StatusBadge } from "@/components/StatusBadge";
-import { getControls, getCriteria, getReportSection, getSeriesList } from "@/lib/content";
+import {
+  getControls,
+  getCriteria,
+  getReportSection,
+  getSeriesList,
+} from "@/lib/content";
 
 export default function Section4IndexPage() {
   const intro = getReportSection("section-4");
@@ -23,7 +27,12 @@ export default function Section4IndexPage() {
         </h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
           {series.map((s) => (
-            <Link key={s} href={`/report/section-4/${s}`} className="badge" style={{ textDecoration: "none" }}>
+            <Link
+              key={s}
+              href={`/report/section-4/${s}/`}
+              className="badge"
+              style={{ textDecoration: "none" }}
+            >
               {s}
             </Link>
           ))}
@@ -32,22 +41,24 @@ export default function Section4IndexPage() {
 
       <section className="panel stack-sm">
         <h2 className="section-title" style={{ margin: 0, fontSize: "1.25rem" }}>
-          Control testing summary
+          Controls linked in this examination
         </h2>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Control</th>
-              <th>Criteria</th>
-              <th>Result</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {controls.map((c) => {
-              const tested = (c.tests?.length ?? 0) > 0;
-              const deviation = c.tests?.some((t) => t.result === "deviation");
-              return (
+        {controls.length === 0 ? (
+          <p className="muted text-sm" style={{ margin: 0 }}>
+            No controls are mapped yet. Section 4 series pages show a placeholder
+            until controls are linked from the library.
+          </p>
+        ) : (
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Criteria</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {controls.map((c) => (
                 <tr key={c.id}>
                   <td>
                     <div className="mono">{c.id}</div>
@@ -55,25 +66,17 @@ export default function Section4IndexPage() {
                   </td>
                   <td className="mono text-sm">{c.maps.soc2.join(", ")}</td>
                   <td>
-                    {tested ? (
-                      <StatusBadge
-                        value={deviation ? "deviation" : "pass"}
-                        label={deviation ? "Deviation" : "Pass"}
-                      />
-                    ) : (
-                      <StatusBadge value="soon" label="Listed" />
-                    )}
-                  </td>
-                  <td>
-                    <Link href={`/controls/${c.id}`}>Open</Link>
+                    <Link href={`/controls/${c.id}/`}>Open</Link>
                   </td>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              ))}
+            </tbody>
+          </table>
+        )}
         <p className="muted text-sm" style={{ margin: 0 }}>
-          {criteria.length} Security criteria in the proposed 2027 common criteria set for this lab.
+          {criteria.length} Security criteria in the proposed 2027 common criteria
+          set for this lab. Detail lives under{" "}
+          <Link href="/testing/">Testing Criterion</Link>.
         </p>
       </section>
     </div>

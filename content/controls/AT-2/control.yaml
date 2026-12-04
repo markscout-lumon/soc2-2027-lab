@@ -1,0 +1,40 @@
+id: AT-2
+title: Literacy Training and Awareness
+nistFamily: AT
+language: >-
+  The entity provides literacy training and awareness on standards of conduct
+  and security responsibilities so individuals who support the system understand
+  how to meet assigned duties related to integrity, ethics, and system
+  objectives.
+owner: People Operations
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - training
+  - hr
+  - awareness
+maps:
+  soc2:
+    - CC1.1
+auditorTest: >-
+  Inspected the annual awareness training curriculum covering standards of
+  conduct, sampled completion records for personnel supporting the system, and
+  confirmed incomplete assignments are escalated before access continues.
+evidence:
+  - kind: document
+    title: Awareness training completion record (sample)
+    summary: >-
+      Fictitious LMS completion export for conduct / ethics awareness training.
+      Illustrative document evidence for the lab; not a live GRC connector pull.
+    body: |
+      PRAEPARO AI, INC. — TRAINING COMPLETION EXPORT (SAMPLE)
+
+      Course: Standards of Conduct & System Ethics (AT-2)
+      Period: 2026-01-01 to 2026-12-31
+
+      User            Dept              Completed    Score
+      --------------  ----------------  -----------  -----
+      Alex Rivera     Platform          2026-02-18   100%
+      Jordan Lee      Compliance        2026-02-04   100%
+      Sam Okonkwo     Security          2026-01-29    98%
