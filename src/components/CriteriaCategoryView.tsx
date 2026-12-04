@@ -45,14 +45,16 @@ export function CriteriaCategoryView({
           {category.series.map((series) => (
             <div key={series.id} className="criteria-series-block">
               <h2 className="criteria-series-heading">
-                {series.id} · {series.title}
+                {series.id}: {series.title}
               </h2>
               <ul className="criteria-list criteria-list-detailed">
                 {series.criteria.map((criterion) => (
                   <li key={criterion.id}>
                     <div className="criteria-list-head">
                       <span className="mono">{criterion.id}</span>
-                      <strong className="criteria-list-title">{criterion.title}</strong>
+                      <strong className="criteria-list-title">
+                        {`: ${criterion.title}`}
+                      </strong>
                     </div>
                     <p className="criteria-list-summary">{criterion.summary}</p>
                   </li>

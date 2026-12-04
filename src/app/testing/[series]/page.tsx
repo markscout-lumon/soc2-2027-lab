@@ -28,7 +28,7 @@ export default async function TestingSeriesPage({
   return (
     <div className="stack">
       <PageHeader
-        title={`${series} · ${seriesTitle}`}
+        title={`${series}: ${seriesTitle}`}
         description="Criterion statements with mapped lab controls. Empty criteria show a placeholder until we author mappings."
       />
       <p className="text-sm" style={{ margin: 0 }}>
@@ -41,10 +41,10 @@ export default async function TestingSeriesPage({
           <Reveal key={criterion.id}>
             <section className="testing-criterion" id={criterion.id}>
               <header className="testing-criterion-head">
-                <p className="mono text-sm" style={{ margin: 0 }}>
-                  {criterion.id}
-                </p>
-                <h2 className="testing-criterion-title">{criterion.title}</h2>
+                <h2 className="testing-criterion-title">
+                  <span className="mono">{criterion.id}</span>
+                  {`: ${criterion.title}`}
+                </h2>
                 <p className="muted testing-criterion-summary">{criterion.summary}</p>
               </header>
 

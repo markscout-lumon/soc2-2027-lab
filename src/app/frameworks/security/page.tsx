@@ -10,7 +10,7 @@ export default function FrameworksSecurityMovedPage() {
       />
       <p className="panel" style={{ margin: 0 }}>
         Open <Link href="/testing/">Testing Criterion</Link> or{" "}
-        <Link href="/testing/CC1/">CC1 Control environment</Link>.
+        <Link href="/testing/CC1/">CC1: Control environment</Link>.
       </p>
     </div>
   );

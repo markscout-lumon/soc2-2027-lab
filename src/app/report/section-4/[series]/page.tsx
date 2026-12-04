@@ -25,13 +25,13 @@ export default async function Section4SeriesPage({
   return (
     <div className="stack">
       <PageHeader
-        title={`Section 4 · ${series}`}
+        title={`Section 4: ${series}`}
         description="Criteria with linked library controls. Unmapped criteria show a placeholder."
       />
       <p className="text-sm">
         <Link href="/report/section-4/">← All of Section 4</Link>
         {" · "}
-        <Link href={`/testing/${series}/`}>Testing Criterion · {series}</Link>
+        <Link href={`/testing/${series}/`}>Testing Criterion: {series}</Link>
       </p>
 
       {seriesCriteria.map((criterion) => {
@@ -39,12 +39,12 @@ export default async function Section4SeriesPage({
         return (
           <section key={criterion.id} className="panel stack">
             <div>
-              <div className="mono text-sm muted">{criterion.id}</div>
               <h2
                 className="section-title"
                 style={{ margin: "0.2rem 0 0.35rem", fontSize: "1.35rem" }}
               >
-                {criterion.title}
+                <span className="mono">{criterion.id}</span>
+                {`: ${criterion.title}`}
               </h2>
               <p className="muted text-sm" style={{ margin: 0 }}>
                 {criterion.summary}
