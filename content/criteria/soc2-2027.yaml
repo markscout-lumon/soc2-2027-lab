@@ -1,137 +1,322 @@
 framework: soc2-2027-proposed
-disclaimer: >-
-  Identifiers and short titles follow secondary summaries of the AICPA ASEC
-  exposure draft dated October 27, 2026 (Proposed 2027 SOC 2 Trust Services
-  Criteria). This lab does not republish draft criterion text or points of focus.
-  Labels may change when the criteria are finalized. Comments on the draft were
-  due January 15, 2027; if issued as final, the criteria would apply to
-  engagements beginning on or after December 31, 2027, with early adoption
-  permitted. Obtain the official draft from the AICPA.
+disclaimer: Criterion identifiers, short titles, and criterion statements are taken from the AICPA ASEC
+  exposure draft dated October 27, 2026 (Proposed 2027 SOC 2 Trust Services Criteria). Reproduced here
+  for reviewing, analyzing, and discussing the draft, with attribution to the AICPA. Not an official AICPA
+  publication. Not for sale. Points of focus are explained but not listed. Labels may change when finalized.
+  Comments were due January 15, 2027; if issued as final, engagements beginning on or after December 31,
+  2027, with early adoption permitted.
 categories:
-  - id: security
-    label: Security
-    blurb: Covered by the common criteria alone. Every SOC 2 report addresses this set.
-    series:
-      - id: CC1
-        title: Control environment
-        criteria:
-          - { id: CC1.1, title: Integrity and Ethical Values }
-          - { id: CC1.2, title: Commitment to Competence }
-      - id: CC2
-        title: Information and communication
-        criteria:
-          - { id: CC2.1, title: System Documentation }
-          - { id: CC2.2, title: Communication of Policies, System Components, and Responsibilities }
-      - id: CC3
-        title: Risk assessment
-        criteria:
-          - { id: CC3.1, title: Establish and Structure the Risk Management Program }
-          - { id: CC3.2, title: Execute the Risk Management Program }
-          - { id: CC3.3, title: Monitor and Improve the Risk Management Program }
-      - id: CC4
-        title: Monitoring activities
-        criteria:
-          - { id: CC4.1, title: Monitoring and Communication of Deficiencies }
-      - id: CC5
-        title: Logical and physical asset protection
-        criteria:
-          - { id: CC5.1, title: Logical Access Over System Resources }
-          - { id: CC5.2, title: Data Center and Facility Management }
-          - { id: CC5.3, title: Management of Information Technology Devices and Software }
-          - { id: CC5.4, title: Network Integrity and Boundary Protection }
-          - { id: CC5.5, title: Encryption of Data }
-          - { id: CC5.6, title: Vulnerability Identification and Management }
-      - id: CC6
-        title: System operations
-        criteria:
-          - { id: CC6.1, title: Monitoring and Operation of System Components }
-          - { id: CC6.2, title: Incident Response Programs }
-      - id: CC7
-        title: System development and change management
-        criteria:
-          - { id: CC7.1, title: Infrastructure Development and Change Management }
-          - { id: CC7.2, title: Acquired Software Development and Change Management }
-          - { id: CC7.3, title: Internally Developed Software Development and Change Management }
-      - id: CC8
-        title: Vendor management
-        criteria:
-          - { id: CC8.1, title: Vendor Management }
-  - id: availability
-    label: Availability
-    blurb: Optional category. Adds capacity, environmental, resilience, and recovery testing criteria.
-    series:
-      - id: A1
-        title: Availability
-        criteria:
-          - { id: A1.1, title: Capacity }
-          - { id: A1.2, title: Environmental Protections }
-          - { id: A1.3, title: Resilience Capabilities }
-          - { id: A1.4, title: Resilience and Recovery Testing }
-  - id: confidentiality
-    label: Confidentiality
-    blurb: Optional category. Splits classification, maintenance, and disposal into separate criteria.
-    series:
-      - id: C1
-        title: Confidentiality
-        criteria:
-          - { id: C1.1, title: Classification and Inventory }
-          - { id: C1.2, title: Maintenance of Confidential Information }
-          - { id: C1.3, title: Disposal of Data }
-  - id: processing-integrity
-    label: Processing Integrity
-    blurb: Optional category. Same five identifiers as 2017, with short titles and AI-related points of focus in the draft.
-    series:
-      - id: PI1
-        title: Processing Integrity
-        criteria:
-          - { id: PI1.1, title: System Inputs }
-          - { id: PI1.2, title: System Input Completeness and Accuracy }
-          - { id: PI1.3, title: System Processing }
-          - { id: PI1.4, title: System Output }
-          - { id: PI1.5, title: Storage of Inputs and Outputs }
-  - id: privacy
-    label: Privacy
-    blurb: Optional category. Eighteen criteria across notice, choice, collection, use, access, disclosure, quality, and monitoring. P3.2 moves to P2.2 in the draft.
-    series:
-      - id: P1
-        title: Notice
-        criteria:
-          - { id: P1.1, title: Notice }
-      - id: P2
-        title: Choice and consent
-        criteria:
-          - { id: P2.1, title: Choice and Consent }
-          - { id: P2.2, title: Communicates Explicit Consent }
-      - id: P3
-        title: Collection
-        criteria:
-          - { id: P3.1, title: Collection }
-      - id: P4
-        title: Use, retention, and disposal
-        criteria:
-          - { id: P4.1, title: Use of Personal Information }
-          - { id: P4.2, title: Retention }
-          - { id: P4.3, title: Disposal }
-      - id: P5
-        title: Access
-        criteria:
-          - { id: P5.1, title: Access }
-          - { id: P5.2, title: Correction }
-      - id: P6
-        title: Disclosure and notification
-        criteria:
-          - { id: P6.1, title: Disclosure to Third Parties }
-          - { id: P6.2, title: Disclosure of Personal Information }
-          - { id: P6.3, title: Notification of Unauthorized Disclosure }
-          - { id: P6.4, title: Disclosure Accounting }
-          - { id: P6.5, title: Disclosure for Legal Reasons }
-          - { id: P6.6, title: Cross-border Transfer }
-          - { id: P6.7, title: Other Disclosures }
-      - id: P7
-        title: Quality
-        criteria:
-          - { id: P7.1, title: Quality }
-      - id: P8
-        title: Monitoring and enforcement
-        criteria:
-          - { id: P8.1, title: Monitoring and Enforcement }
+- id: security
+  label: Security
+  blurb: Covered by the common criteria alone. Every SOC 2 report addresses this set.
+  series:
+  - id: CC1
+    title: Control environment
+    criteria:
+    - id: CC1.1
+      title: Integrity and Ethical Values
+      summary: The entity demonstrates integrity and ethical values to support internal controls of the
+        system by establishing, communicating, and implementing standards of conduct to meet its system
+        objectives.
+    - id: CC1.2
+      title: Commitment to Competence
+      summary: The entity establishes hiring, onboarding, and continuing education processes for individuals
+        who support the system to help them demonstrate and maintain the required relevant competencies
+        to fulfill assigned responsibilities to meet its system objectives.
+  - id: CC2
+    title: Information and communication
+    criteria:
+    - id: CC2.1
+      title: System Documentation
+      summary: The entity establishes and maintains documented policies, defined system components, and
+        identified data relevant to the system to support the design and operation of internal controls
+        to meet its system objectives.
+    - id: CC2.2
+      title: Communication of Policies, System Components, and Responsibilities
+      summary: The entity communicates documented policies, system components, data relevance, and role-based
+        responsibilities to appropriate internal and external parties to ensure understanding and effective
+        execution of internal controls to meet its system objectives.
+  - id: CC3
+    title: Risk assessment
+    criteria:
+    - id: CC3.1
+      title: Establish and Structure the Risk Management Program
+      summary: The entity establishes and maintains a risk management program that considers its scope,
+        system objectives, and risk tolerance.
+    - id: CC3.2
+      title: Execute the Risk Management Program
+      summary: The entity operationalizes the risk management program by identifying, assessing, and categorizing
+        threats to its system objectives from internal and external sources; selecting and implementing
+        risk response strategies; and documenting and maintaining risk treatment plans. Results of the
+        risk management process are communicated to stakeholders and governance bodies to support transparency
+        and informed oversight of the entity’s risk posture to meet its system objectives.
+    - id: CC3.3
+      title: Monitor and Improve the Risk Management Program
+      summary: The entity monitors the effectiveness of the risk management program and its controls,
+        using internal and external performance data and feedback to continuously improve performance
+        to meet its system objectives.
+  - id: CC4
+    title: Monitoring activities
+    criteria:
+    - id: CC4.1
+      title: Monitoring and Communication of Deficiencies
+      summary: The entity monitors the effectiveness of internal controls, communicates deficiencies to
+        management and those charged with governance, and takes timely corrective actions to meet its
+        system objectives.
+  - id: CC5
+    title: Logical and physical asset protection
+    criteria:
+    - id: CC5.1
+      title: Logical Access Over System Resources
+      summary: The entity implements controls over logical access to relevant system technology layers
+        including software and infrastructure to help ensure access is authorized prior to granting, reviewed,
+        appropriately segregated, and removed when no longer authorized to meet its system objectives.
+    - id: CC5.2
+      title: Data Center and Facility Management
+      summary: The entity restricts and monitors physical access to datacenters and facilities containing
+        protected information assets to authorized personnel to meet its system objectives.
+    - id: CC5.3
+      title: Management of Information Technology Devices and Software
+      summary: The entity implements controls to identify, monitor, and protect information technology
+        devices from unauthorized access and prevent or detect the introduction of unauthorized or malicious
+        software to meet its system objectives.
+    - id: CC5.4
+      title: Network Integrity and Boundary Protection
+      summary: The entity implements perimeter and network defense controls to prevent and detect unauthorized
+        access to networks and loss of data to meet its system objectives.
+    - id: CC5.5
+      title: Encryption of Data
+      summary: The entity implements controls to encrypt sensitive data during transmission and while
+        at rest and to protect cryptographic keys to meet its system objectives.
+    - id: CC5.6
+      title: Vulnerability Identification and Management
+      summary: The entity implements controls to detect and remediate vulnerabilities in a timely manner
+        in accordance with its vulnerability management program to meet its system objectives.
+  - id: CC6
+    title: System operations
+    criteria:
+    - id: CC6.1
+      title: Monitoring and Operation of System Components
+      summary: The entity monitors system components and the operation of those components for anomalies
+        indicative of system events and determines whether they could or have resulted in an incident
+        and failure of the entity to meet its system objectives.
+    - id: CC6.2
+      title: Incident Response Programs
+      summary: The entity responds to identified system and security incidents by executing a defined
+        incident-response program to understand, contain, remediate, and communicate incidents, as necessary
+        to meet its system objectives.
+  - id: CC7
+    title: System development and change management
+    criteria:
+    - id: CC7.1
+      title: Infrastructure Development & Change Management
+      summary: The entity authorizes, configures, documents, tests, approves, and implements changes to
+        operating system software and server, storage, network, and endpoint infrastructure and ensures
+        only authorized, tested, and approved changes are implemented to meet its system objectives.
+    - id: CC7.2
+      title: Acquired Software Development & Change Management
+      summary: The entity authorizes, configures, documents, tests, approves, and implements changes to
+        acquired software and ensures only authorized, tested, and approved changes are implemented to
+        meet its system objectives.
+    - id: CC7.3
+      title: Internally Developed Software Development & Change Management
+      summary: The entity authorizes, designs, develops, configures, documents, tests, approves, and implements
+        changes to internally developed applications and ensures only authorized, tested, and approved
+        changes are implemented to meet its system objectives.
+  - id: CC8
+    title: Vendor management
+    criteria:
+    - id: CC8.1
+      title: Vendor Management
+      summary: The entity assesses and manages risks associated with vendors and business partners to
+        meet its system objectives.
+- id: availability
+  label: Availability
+  blurb: Optional category for capacity, environmental protections, resilience, and recovery testing.
+  series:
+  - id: A1
+    title: Availability
+    criteria:
+    - id: A1.1
+      title: Capacity Management
+      summary: The entity maintains, monitors, and evaluates current processing capacity and use of system
+        components (infrastructure, software, data, and reports), including third-party systems used to
+        manage capacity demand, to enable the implementation of additional capacity to meet its system
+        objectives.
+    - id: A1.2
+      title: Environmental Protections
+      summary: The entity maintains and monitors environmental protections to data centers to meet its
+        system objectives.
+    - id: A1.3
+      title: Resilience Capabilities
+      summary: The entity maintains and monitors data redundancy, continuous operations, and resilience
+        capabilities to meet its system objectives.
+    - id: A1.4
+      title: Resilience & Recovery Testing
+      summary: The entity periodically tests resilience and recovery plan procedures to meet its system
+        objectives.
+- id: confidentiality
+  label: Confidentiality
+  blurb: Optional category for classification, maintenance, and disposal of confidential data.
+  series:
+  - id: C1
+    title: Confidentiality
+    criteria:
+    - id: C1.1
+      title: Classification and Inventory
+      summary: The entity classifies and inventories confidential data entering into or being created
+        within the environment to meet its system objectives.
+    - id: C1.2
+      title: Maintenance of Confidential Data
+      summary: The entity establishes additional access restrictions and protections for data classified
+        as confidential and retains the data for its specified life cycle to meet its system objectives.
+    - id: C1.3
+      title: Disposal of Data
+      summary: The entity erases, destroys, or de-identifies confidential data to meet its system objectives.
+- id: processing-integrity
+  label: Processing Integrity
+  blurb: Optional category for system inputs, processing, outputs, and recording.
+  series:
+  - id: PI1
+    title: Processing Integrity
+    criteria:
+    - id: PI1.1
+      title: System Information
+      summary: The entity provides relevant information regarding the operation of the system to personnel
+        whose roles require them to operate or monitor the processing functions of the system to meet
+        its system objectives.
+    - id: PI1.2
+      title: System Input Controls
+      summary: The entity documents and implements controls over system inputs, including those over completeness,
+        accuracy, timeliness, and authorization to result in products, services, and reporting that meet
+        its system objectives.
+    - id: PI1.3
+      title: System Processing Controls
+      summary: The entity implements controls over system processing to result in products, services,
+        and reporting to meet its system objectives.
+    - id: PI1.4
+      title: Data Output Controls
+      summary: The entity documents and implements controls over system outputs, including those over
+        completeness, accuracy, and timeliness, and authorization to result in products, services, and
+        reporting that meet its system objectives.
+    - id: PI1.5
+      title: Logging and Recording of System Processing
+      summary: The entity documents and implements controls over the recording and storage of inputs,
+        items in processing, and outputs completely, accurately, and timely in accordance with system
+        specifications to meet its system objectives.
+- id: privacy
+  label: Privacy
+  blurb: Optional category across notice, choice, collection, use, access, disclosure, quality, and monitoring.
+  series:
+  - id: P1
+    title: Notice
+    criteria:
+    - id: P1.1
+      title: Communicates Notice to Data Subjects
+      summary: The entity provides notice to data subjects about its privacy practices to meet the entity’s
+        objectives related to privacy.
+  - id: P2
+    title: Choice and consent
+    criteria:
+    - id: P2.1
+      title: Communication of Privacy Choices
+      summary: The entity communicates choices available regarding the collection, use, retention, disclosure,
+        and disposal of personal information to the data subjects and the consequences, if any, of each
+        choice. Explicit consent for the collection, use, retention, disclosure, and disposal of personal
+        information is obtained from data subjects or other authorized persons, if required. Such consent
+        is obtained only for the intended purpose of the information to meet the entity’s objectives related
+        to privacy.
+    - id: P2.2
+      title: Communicates Explicit Consent
+      summary: For information requiring explicit consent, the entity communicates the need for such consent
+        as well as the consequences of a failure to provide consent for the request for personal information
+        and obtains the consent prior to the collection of the information to meet the entity’s objectives
+        related to privacy.
+  - id: P3
+    title: Collection
+    criteria:
+    - id: P3.1
+      title: Personal Information
+      summary: Personal information is collected consistent with the entity’s objectives related to privacy.
+  - id: P4
+    title: Use, retention, and disposal
+    criteria:
+    - id: P4.1
+      title: Use of Personal Information
+      summary: The entity limits the use of personal information to the purposes identified in the entity’s
+        objectives related to privacy.
+    - id: P4.2
+      title: Retention of Personal Information
+      summary: The entity retains personal information consistent with the entity’s objectives related
+        to privacy.
+    - id: P4.3
+      title: Disposal of Personal Information
+      summary: The entity securely disposes of personal information to meet the entity’s objectives related
+        to privacy.
+  - id: P5
+    title: Access
+    criteria:
+    - id: P5.1
+      title: Access to Personal Information
+      summary: The entity grants identified and authenticated data subjects the ability to access their
+        stored personal information for review and, upon request, provides physical or electronic copies
+        of that information to data subjects to meet the entity’s objectives related to privacy.
+    - id: P5.2
+      title: Correction of Personal Information
+      summary: The entity corrects, amends, or appends personal information based on information provided
+        by data subjects and communicates such information to third parties, as committed or required,
+        to meet the entity’s objectives related to privacy.
+  - id: P6
+    title: Disclosure and notification
+    criteria:
+    - id: P6.1
+      title: Disclosure of Personal Information
+      summary: The entity discloses personal information to third parties in accordance with its privacy
+        commitments and applicable legal and regulatory requirements, obtaining the appropriate level
+        of consent from data subjects prior to disclosure. Where explicit consent is required, such consent
+        is obtained prior to disclosure; where implicit consent is relied upon, the basis for that determination
+        is documented.
+    - id: P6.2
+      title: Recording and Retention of Disclosures of Personal Information
+      summary: The entity creates and retains a complete, accurate, and timely record of authorized disclosures
+        of personal information to meet the entity’s objectives related to privacy.
+    - id: P6.3
+      title: Unauthorized Disclosures
+      summary: The entity creates and retains a complete, accurate, and timely record of detected or reported
+        unauthorized disclosures (including breaches) of personal information to meet the entity’s objectives
+        related to privacy.
+    - id: P6.4
+      title: Privacy Commitments
+      summary: The entity obtains privacy commitments from vendors and other third parties who have access
+        to personal information, to meet the entity’s objectives related to privacy.
+    - id: P6.5
+      title: Notification of Incidents
+      summary: The entity obtains commitments from vendors and other third parties with access to personal
+        information to notify the entity in the event of actual or suspected unauthorized disclosures
+        of personal information. Such notifications are reported to appropriate personnel and acted on
+        in accordance with established incident-response procedures to meet the entity’s objectives related
+        to privacy.
+    - id: P6.6
+      title: Breaches and Incidents
+      summary: The entity provides notification of breaches and incidents to affected data subjects, regulators,
+        and others to meet the entity’s objectives related to privacy.
+    - id: P6.7
+      title: Accounting of Personal Information
+      summary: The entity provides data subjects with an accounting of the personal information held and
+        disclosure of the data subjects’ personal information, upon the data subjects’ request, to meet
+        the entity’s objectives related to privacy.
+  - id: P7
+    title: Quality
+    criteria:
+    - id: P7.1
+      title: Maintaining Personal Information
+      summary: The entity collects and maintains accurate, up-to-date, complete, and relevant personal
+        information to meet the entity’s objectives related to privacy.
+  - id: P8
+    title: Monitoring and enforcement
+    criteria:
+    - id: P8.1
+      title: Resolution and Correction of Inquiries, Complaints, and Disputes
+      summary: The entity implements a process for receiving, addressing, resolving, and communicating
+        the resolution of inquiries, complaints, and disputes from data subjects and others and periodically
+        monitors compliance to meet the entity’s objectives related to privacy.

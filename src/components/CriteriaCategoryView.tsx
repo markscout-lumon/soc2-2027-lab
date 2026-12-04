@@ -19,16 +19,14 @@ export function CriteriaCategoryView({
     <div className="stack">
       <PageHeader
         title={`${category.label} · proposed 2027`}
-        description={`${category.blurb} ${count} criteria listed by identifier and short title only.`}
+        description={`${category.blurb} ${count} criteria with statements from the exposure draft.`}
       />
 
       <Reveal>
         <aside className="doc-meta-banner">
           <p className="doc-meta-kicker">Source note</p>
-          <p className="muted text-sm" style={{ margin: 0, maxWidth: "65ch" }}>
-            {disclaimer}
-          </p>
-          <p className="muted text-sm" style={{ margin: "12px 0 0", maxWidth: "65ch" }}>
+          <p className="muted text-sm callout-copy">{disclaimer}</p>
+          <p className="muted text-sm callout-copy" style={{ marginTop: "12px" }}>
             Official drafts:{" "}
             <a
               href="https://www.aicpa-cima.com/resources/download/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria"
@@ -49,11 +47,14 @@ export function CriteriaCategoryView({
               <h2 className="criteria-series-heading">
                 {series.id} · {series.title}
               </h2>
-              <ul className="criteria-list">
+              <ul className="criteria-list criteria-list-detailed">
                 {series.criteria.map((criterion) => (
                   <li key={criterion.id}>
-                    <span className="mono">{criterion.id}</span>
-                    <span>{criterion.title}</span>
+                    <div className="criteria-list-head">
+                      <span className="mono">{criterion.id}</span>
+                      <strong className="criteria-list-title">{criterion.title}</strong>
+                    </div>
+                    <p className="criteria-list-summary">{criterion.summary}</p>
                   </li>
                 ))}
               </ul>

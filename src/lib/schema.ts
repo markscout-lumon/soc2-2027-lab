@@ -3,6 +3,7 @@ import { z } from "zod";
 export const CriterionSchema = z.object({
   id: z.string(),
   title: z.string(),
+  summary: z.string(),
   series: z.string(),
   seriesTitle: z.string(),
   categoryId: z.string(),
@@ -16,6 +17,7 @@ export const CriteriaSeriesSchema = z.object({
     z.object({
       id: z.string(),
       title: z.string(),
+      summary: z.string(),
     }),
   ),
 });

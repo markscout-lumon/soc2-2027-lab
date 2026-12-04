@@ -25,6 +25,7 @@ function branchContainsPath(item: NavItem, pathname: string): boolean {
 function collectOpenKeys(items: NavItem[], pathname: string, acc: Set<string>) {
   for (const item of items) {
     if (!item.children?.length) continue;
+    // Top-level groups stay available; path-related branches auto-open.
     const selfActive = isActive(pathname, item.href);
     const childActive = item.children.some((child) =>
       branchContainsPath(child, pathname),
@@ -35,6 +36,16 @@ function collectOpenKeys(items: NavItem[], pathname: string, acc: Set<string>) {
     }
   }
   return acc;
+}
+
+function defaultOpenKeys(items: NavItem[]) {
+  const keys = new Set<string>();
+  for (const item of items) {
+    if (item.children?.length) {
+      keys.add(navKey(item));
+    }
+  }
+  return keys;
 }
 
 function Chevron({ open }: { open: boolean }) {
@@ -150,28 +161,31 @@ export function Sidebar() {
     () => collectOpenKeys(NAV, pathname, new Set()),
     [pathname],
   );
+  const defaults = useMemo(() => defaultOpenKeys(NAV), []);
+  // Independent toggles: null = follow default/required, true/false = user override.
   const [manual, setManual] = useState<Record<string, boolean>>({});
   const [pathSeen, setPathSeen] = useState(pathname);
 
   if (pathSeen !== pathname) {
     setPathSeen(pathname);
+    // Keep user-closed top-level groups; only clear overrides that block required path opens.
     setManual((prev) => {
       const next = { ...prev };
       for (const key of requiredOpen) {
-        delete next[key];
+        if (next[key] === false) delete next[key];
       }
       return next;
     });
   }
 
   const openKeys = useMemo(() => {
-    const keys = new Set(requiredOpen);
+    const keys = new Set([...defaults, ...requiredOpen]);
     for (const [key, value] of Object.entries(manual)) {
       if (value) keys.add(key);
       else keys.delete(key);
     }
     return keys;
-  }, [manual, requiredOpen]);
+  }, [defaults, manual, requiredOpen]);
 
   const onToggle = (key: string) => {
     const currentlyOpen = openKeys.has(key);

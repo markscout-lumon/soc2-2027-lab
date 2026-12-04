@@ -787,6 +787,71 @@ a:hover {
   font-weight: 500;
 }
 
+.criteria-list-detailed li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.criteria-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.criteria-list-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+.criteria-list-summary {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+  text-wrap: pretty;
+}
+
+.callout-copy {
+  margin: 0;
+  max-width: var(--measure);
+  line-height: 22px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+  padding: 20px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.category-card-copy {
+  margin: 0;
+  max-width: 42ch;
+  line-height: 22px;
+  flex: 1;
+}
+
+.category-card-count {
+  margin: 0;
+  color: var(--accent);
+}
+
 .firm-quote {
   margin: 0;
   padding: 16px;
@@ -1320,7 +1385,7 @@ a:hover {
 
 .doc-card-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -1329,24 +1394,10 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 16px 16px;
+  padding: 20px 16px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-}
-
-.doc-index-card:nth-child(1) {
-  grid-row: span 2;
-  min-height: 280px;
-  padding: 32px 24px 24px;
-}
-
-.doc-index-card:nth-child(3) {
-  margin-top: -8px;
-}
-
-.doc-index-card:nth-child(4) {
-  margin-left: 24px;
 }
 
 .doc-index-num {
@@ -1364,11 +1415,6 @@ a:hover {
   letter-spacing: -0.015em;
   line-height: 28px;
   text-wrap: balance;
-}
-
-.doc-index-card:nth-child(1) .doc-index-title {
-  font-size: 24px;
-  line-height: 32px;
 }
 
 .doc-index-actions {
@@ -1692,7 +1738,8 @@ a:hover {
   .meta-grid,
   .evidence summary,
   .doc-meta-chips,
-  .doc-card-grid {
+  .doc-card-grid,
+  .category-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1703,20 +1750,6 @@ a:hover {
 
   .metric-strip > div:last-child {
     border-bottom: none;
-  }
-
-  .doc-index-card:nth-child(1),
-  .doc-index-card:nth-child(3),
-  .doc-index-card:nth-child(4) {
-    grid-row: auto;
-    margin: 0;
-    min-height: 0;
-    padding: 16px;
-  }
-
-  .doc-index-card:nth-child(1) .doc-index-title {
-    font-size: 18px;
-    line-height: 28px;
   }
 
   .doc-title,
