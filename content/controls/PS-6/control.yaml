@@ -1,0 +1,37 @@
+id: PS-6
+title: Code of Conduct Acknowledgment
+nistFamily: PS
+language: >-
+  The entity requires employees and contractors to acknowledge the Code of
+  Conduct and Acceptable Use Policy during onboarding and at least annually
+  thereafter.
+owner: People Operations
+frequency: At hire; Annual
+type: preventive
+status: operating
+labels:
+  - conduct
+  - acknowledgment
+  - hr
+maps:
+  soc2:
+    - CC1.1
+auditorTest: >-
+  Obtained the acknowledgment report from the HRIS or GRC platform and compared
+  it to new-hire and active-headcount lists for the period. Sampled personnel to
+  confirm onboarding and annual acknowledgments of the Code of Conduct and AUP.
+evidence:
+  - kind: document
+    title: Acknowledgment report vs headcount
+    summary: >-
+      Fictitious HRIS/GRC acknowledgment export reconciled to new-hire and
+      active-headcount lists for the examination period.
+    body: |
+      PRAEPARO AI, INC. — ACKNOWLEDGMENT COMPLETION EXPORT (SAMPLE)
+
+      Policy set: Code of Conduct + Acceptable Use Policy
+      Period: 2026-01-01 to 2026-12-31
+
+      Population: 48 active + 11 new hires
+      Acknowledged: 59
+      Outstanding: 0

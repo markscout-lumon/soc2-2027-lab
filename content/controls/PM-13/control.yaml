@@ -1,0 +1,35 @@
+id: PM-13
+title: Continuous Learning Resources
+nistFamily: PM
+language: >-
+  The entity provides personnel with continuous learning resources to develop
+  and maintain technical competencies, and reviews learning content at least
+  annually.
+owner: People Operations
+frequency: Ongoing; Annual review
+type: preventive
+status: operating
+labels:
+  - training
+  - learning
+  - competence
+maps:
+  soc2:
+    - CC1.2
+auditorTest: >-
+  Inspected the learning platform catalog and the annual content review / change
+  log to confirm learning resources are available and reviewed at least annually.
+evidence:
+  - kind: document
+    title: Learning catalog and content review log
+    summary: >-
+      Fictitious learning-platform catalog excerpt and annual content review
+      change log for the lab.
+    body: |
+      PRAEPARO AI, INC. — LEARNING CATALOG REVIEW (SAMPLE)
+
+      Catalog includes cloud security, secure coding, compliance fundamentals,
+      and role-based tracks.
+
+      Annual review: 2026-07-01
+      Changes: refreshed cloud modules; added secure-development lab path.

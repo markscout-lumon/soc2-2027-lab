@@ -1,0 +1,37 @@
+id: AT-3
+title: Performance Evaluations
+nistFamily: AT
+language: >-
+  Managers and their direct reports complete annual performance evaluations that
+  assess whether individuals demonstrate and maintain the competencies required
+  for their roles.
+owner: People Operations
+frequency: Annual
+type: detective
+status: operating
+labels:
+  - competence
+  - hr
+  - performance
+maps:
+  soc2:
+    - CC1.2
+auditorTest: >-
+  Inspected the HRIS completion report for annual performance evaluations and
+  sampled completed evaluations for managers and direct reports to confirm
+  competency assessment for the role.
+evidence:
+  - kind: document
+    title: Completed evaluations and HRIS completion report
+    summary: >-
+      Fictitious HRIS completion summary plus redacted evaluation excerpts for
+      sampled managers and direct reports.
+    body: |
+      PRAEPARO AI, INC. — PERFORMANCE CYCLE 2026 (SAMPLE)
+
+      Cycle: Annual 2026
+      Managers completed: 12/12
+      Direct reports completed: 47/47
+
+      Sample note: Competency ratings recorded for role requirements; development
+      goals set where gaps were identified.

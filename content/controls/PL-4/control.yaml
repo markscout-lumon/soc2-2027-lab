@@ -1,44 +1,38 @@
 id: PL-4
-title: Rules of Behavior
+title: Acceptable Use Policy
 nistFamily: PL
 language: >-
-  The entity establishes, communicates, and requires acknowledgment of rules of
-  behavior (standards of conduct) for individuals who support the system, so
-  personnel understand expected integrity and ethical conduct related to system
-  objectives.
-owner: Head of Compliance
+  The entity maintains an Acceptable Use Policy that defines expected behavior
+  when using company systems, data, and technology, including AI tools;
+  management approves the policy and reviews it at least annually.
+owner: Head of Security
 frequency: Annual
 type: preventive
 status: operating
 labels:
-  - conduct
-  - hr
+  - aup
   - policy
+  - ai
 maps:
   soc2:
     - CC1.1
 auditorTest: >-
-  Inspected the approved code of conduct / rules of behavior, the communication
-  record to workforce members in scope, and a sample of signed acknowledgments
-  for the examination period. Confirmed the policy requires ethical conduct and
-  reporting of violations related to the system.
+  Inspected the approved Acceptable Use Policy, confirmed inclusion of AI/tool
+  use expectations, and verified annual review and approval evidence for the
+  examination period.
 evidence:
   - kind: document
-    title: Code of conduct acknowledgment (sample)
+    title: Approved AUP with AI use section
     summary: >-
-      Fictitious signed acknowledgment that a workforce member received and
-      agreed to the entity’s standards of conduct. Not system-generated GRC
-      evidence — illustrative HR document for the lab.
+      Fictitious Acceptable Use Policy including an AI use section, with review
+      and approval evidence for the lab.
     body: |
-      PRAEPARO AI, INC. — RULES OF BEHAVIOR ACKNOWLEDGMENT (SAMPLE)
+      PRAEPARO AI, INC. — ACCEPTABLE USE POLICY (SAMPLE)
 
-      I acknowledge that I have received, read, and understand the Praeparo
-      Rules of Behavior / Code of Conduct applicable to my role supporting the
-      in-scope system. I agree to follow the standards of integrity and ethical
-      conduct described therein, including timely reporting of suspected
-      violations.
+      Version: 2026.2
+      Last reviewed: 2026-02-01
+      Approved by: Head of Security / COO
 
-      Name: Alex Rivera
-      Role: Platform Engineer
-      Date: 2026-03-12
-      Signature: A. Rivera (electronic)
+      Users must protect credentials and data, use approved systems, and follow
+      the AI use section: only approved AI tools; no customer secrets in public
+      models; human review for material decisions.

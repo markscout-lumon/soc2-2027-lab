@@ -1,40 +1,34 @@
 id: AT-2
-title: Literacy Training and Awareness
+title: Security Awareness Training
 nistFamily: AT
 language: >-
-  The entity provides literacy training and awareness on standards of conduct
-  and security responsibilities so individuals who support the system understand
-  how to meet assigned duties related to integrity, ethics, and system
-  objectives.
+  The entity requires employees and contractors to complete security awareness
+  training during onboarding and annually thereafter, tracks completion, and
+  follows overdue training to closure.
 owner: People Operations
-frequency: Annual
+frequency: At hire; Annual
 type: preventive
 status: operating
 labels:
   - training
-  - hr
   - awareness
+  - hr
 maps:
   soc2:
-    - CC1.1
+    - CC1.2
 auditorTest: >-
-  Inspected the annual awareness training curriculum covering standards of
-  conduct, sampled completion records for personnel supporting the system, and
-  confirmed incomplete assignments are escalated before access continues.
+  Inspected the LMS completion report for onboarding and annual security
+  awareness training, sampled overdue cases, and verified follow-up to closure.
 evidence:
   - kind: document
-    title: Awareness training completion record (sample)
+    title: LMS completion report and overdue follow-up
     summary: >-
-      Fictitious LMS completion export for conduct / ethics awareness training.
-      Illustrative document evidence for the lab; not a live GRC connector pull.
+      Fictitious LMS export showing completion status and follow-up notes for
+      overdue assignments.
     body: |
-      PRAEPARO AI, INC. — TRAINING COMPLETION EXPORT (SAMPLE)
+      PRAEPARO AI, INC. — SECURITY AWARENESS LMS EXPORT (SAMPLE)
 
-      Course: Standards of Conduct & System Ethics (AT-2)
-      Period: 2026-01-01 to 2026-12-31
-
-      User            Dept              Completed    Score
-      --------------  ----------------  -----------  -----
-      Alex Rivera     Platform          2026-02-18   100%
-      Jordan Lee      Compliance        2026-02-04   100%
-      Sam Okonkwo     Security          2026-01-29    98%
+      Course: Security Awareness 2026
+      Population: 59
+      Completed: 57
+      Overdue closed in period: 2 (reminders → completion)
