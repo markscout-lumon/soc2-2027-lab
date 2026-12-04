@@ -1,0 +1,38 @@
+id: PL-4
+title: Acceptable Use Policy
+nistFamily: PL
+language: >-
+  The entity maintains an Acceptable Use Policy that defines expected behavior
+  when using company systems, data, and technology, including AI tools;
+  management approves the policy and reviews it at least annually.
+owner: Head of Security
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - aup
+  - policy
+  - ai
+maps:
+  soc2:
+    - CC1.1
+auditorTest: >-
+  Inspected the approved Acceptable Use Policy, confirmed inclusion of AI/tool
+  use expectations, and verified annual review and approval evidence for the
+  examination period.
+evidence:
+  - kind: document
+    title: Approved AUP with AI use section
+    summary: >-
+      Fictitious Acceptable Use Policy including an AI use section, with review
+      and approval evidence for the lab.
+    body: |
+      PRAEPARO AI, INC. — ACCEPTABLE USE POLICY (SAMPLE)
+
+      Version: 2026.2
+      Last reviewed: 2026-02-01
+      Approved by: Head of Security / COO
+
+      Users must protect credentials and data, use approved systems, and follow
+      the AI use section: only approved AI tools; no customer secrets in public
+      models; human review for material decisions.

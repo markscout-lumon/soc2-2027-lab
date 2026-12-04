@@ -1,0 +1,34 @@
+id: AT-2
+title: Security Awareness Training
+nistFamily: AT
+language: >-
+  The entity requires employees and contractors to complete security awareness
+  training during onboarding and annually thereafter, tracks completion, and
+  follows overdue training to closure.
+owner: People Operations
+frequency: At hire; Annual
+type: preventive
+status: operating
+labels:
+  - training
+  - awareness
+  - hr
+maps:
+  soc2:
+    - CC1.2
+auditorTest: >-
+  Inspected the LMS completion report for onboarding and annual security
+  awareness training, sampled overdue cases, and verified follow-up to closure.
+evidence:
+  - kind: document
+    title: LMS completion report and overdue follow-up
+    summary: >-
+      Fictitious LMS export showing completion status and follow-up notes for
+      overdue assignments.
+    body: |
+      PRAEPARO AI, INC. — SECURITY AWARENESS LMS EXPORT (SAMPLE)
+
+      Course: Security Awareness 2026
+      Population: 59
+      Completed: 57
+      Overdue closed in period: 2 (reminders → completion)

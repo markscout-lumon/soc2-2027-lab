@@ -1,0 +1,35 @@
+id: PM-6
+title: Key Risk Indicators
+nistFamily: PM
+language: >-
+  The entity tracks key risk indicators and control performance metrics and
+  reports them to management at least quarterly.
+owner: Head of Security
+frequency: Quarterly
+type: detective
+status: operating
+labels:
+  - risk
+  - kri
+  - metrics
+maps:
+  soc2:
+    - CC3.3
+auditorTest: >-
+  Inspected KRI / control-performance reporting for the period and verified
+  evidence that management reviewed the metrics at least quarterly.
+evidence:
+  - kind: document
+    title: KRI dashboard or report and evidence of management review
+    summary: >-
+      Fictitious quarterly KRI pack with management review acknowledgment for
+      the lab. (NIST PM-6 Measures of Performance.)
+    body: |
+      PRAEPARO AI, INC. — Q2 2026 KRI PACK (SAMPLE)
+
+      Auth anomaly rate          0.4%   (threshold 1.0%)
+      Critical vuln SLA breach   0      (threshold 0)
+      Overdue risk treatments    2      (threshold 5)
+      Awareness training overdue 1%     (threshold 5%)
+
+      Reviewed by: Head of Security, 2026-07-05

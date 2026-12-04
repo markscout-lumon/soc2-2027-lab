@@ -1,0 +1,37 @@
+id: PL-2
+title: System Description
+nistFamily: PL
+language: >-
+  The entity maintains a system description that defines system boundaries,
+  components, and key data, and reviews it at least annually.
+owner: Head of Compliance
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - documentation
+  - boundaries
+  - architecture
+maps:
+  soc2:
+    - CC2.1
+auditorTest: >-
+  Inspected the system description (or architecture document), confirmed it
+  defines boundaries, components, and key data, and verified an annual review
+  during the examination period.
+evidence:
+  - kind: document
+    title: System description or architecture document with review dates
+    summary: >-
+      Fictitious system description covering boundaries, components, and key
+      data, with annual review evidence for the lab.
+    body: |
+      PRAEPARO AI, INC. — SYSTEM DESCRIPTION (SAMPLE)
+
+      Boundary: Praeparo SaaS control plane and customer workloads in scoped AWS
+      accounts. Excludes corporate IT except identity SSO.
+
+      Components: edge, API, workers, data stores, observability, identity.
+      Key data: customer content, identity assertions, audit logs.
+
+      Reviewed: 2026-04-10 | Owner: Head of Compliance / Platform

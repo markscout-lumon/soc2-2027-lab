@@ -1,21 +1,16 @@
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { StatusBadge } from "@/components/StatusBadge";
 
-export default function AiucSoonPage() {
+export default function FrameworksAiucMovedPage() {
   return (
     <div className="stack">
       <PageHeader
-        title="AIUC-1"
-        description="Agent security certification narrative planned for a later release."
+        title="AIUC-1 not in Testing Criterion yet"
+        description="AIUC-1 is out of the Testing Criterion nav until we decide to include it."
       />
-      <div className="coming-soon">
-        <StatusBadge value="soon" label="Coming soon" />
-        <p style={{ margin: 0, maxWidth: "55ch" }}>
-          An AIUC-1 Statement of Applicability and requirement mapping will land here.
-          The example agent story in Section 3 already sets up the capabilities that
-          AIUC-1 would evaluate (data access, unauthorized actions, logging, reliability).
-        </p>
-      </div>
+      <p className="panel" style={{ margin: 0 }}>
+        Return to <Link href="/testing/">Security Testing Criterion</Link>.
+      </p>
     </div>
   );
 }

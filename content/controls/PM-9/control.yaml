@@ -1,0 +1,38 @@
+id: PM-9
+title: Risk Program Review
+nistFamily: PM
+language: >-
+  The entity reviews the risk management program and framework at least annually
+  and updates them for changes in the business, technology (including AI),
+  regulatory environment, and threat landscape.
+owner: Head of Security
+frequency: Annual
+type: detective
+status: operating
+labels:
+  - risk
+  - program
+  - review
+maps:
+  soc2:
+    - CC3.3
+auditorTest: >-
+  Inspected documentation of the annual risk management program/framework
+  review and the change log of updates for business, technology (including AI),
+  regulatory, and threat-landscape changes.
+evidence:
+  - kind: document
+    title: Program review documentation and change log
+    summary: >-
+      Fictitious annual risk-program review memo and change log for the lab.
+      (NIST PM-9 Risk Management Strategy — review and update.)
+    body: |
+      PRAEPARO AI, INC. — RISK PROGRAM REVIEW (SAMPLE)
+
+      Review date: 2026-07-15
+      Inputs: prior assessment, incidents, vendor AI changes, regulatory watch
+
+      Changes:
+      - Added AI threat categories to assessment template
+      - Tightened acceptance criteria for High residual risk
+      - Updated KRI set for auth anomaly rate

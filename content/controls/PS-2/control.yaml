@@ -1,0 +1,39 @@
+id: PS-2
+title: Job Descriptions
+nistFamily: PS
+language: >-
+  The entity maintains job descriptions that define responsibilities, including
+  security responsibilities, and required competencies for roles, communicates
+  them to personnel at hire and upon role change, and reviews them periodically.
+owner: People Operations
+frequency: At hire; Event-driven; Periodic
+type: preventive
+status: operating
+labels:
+  - hr
+  - roles
+  - competence
+  - communication
+maps:
+  soc2:
+    - CC1.2
+    - CC2.2
+auditorTest: >-
+  Inspected the job description repository for in-scope roles (including
+  security responsibilities and competencies), verified periodic review dates,
+  and sampled personnel to confirm descriptions were communicated at hire and
+  upon role change.
+evidence:
+  - kind: document
+    title: Job description repository with review dates and communication evidence
+    summary: >-
+      Fictitious job-description index with review dates plus sample
+      acknowledgment that role descriptions were provided at hire or role change.
+    body: |
+      PRAEPARO AI, INC. — JOB DESCRIPTION INDEX (SAMPLE)
+
+      Role                      Security duties noted  Last reviewed  Communicated
+      ------------------------  ---------------------  -------------  ------------
+      Platform Engineer         Yes                    2026-04-12     At hire
+      Security Engineer         Yes                    2026-03-02     At hire
+      Compliance Analyst        Yes                    2026-05-20     Role change

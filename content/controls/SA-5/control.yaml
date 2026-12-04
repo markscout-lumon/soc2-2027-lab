@@ -1,0 +1,39 @@
+id: SA-5
+title: Communication of Principal Service Commitments
+nistFamily: SA
+language: >-
+  The entity communicates its principal service commitments and system
+  requirements, system boundaries, and customer responsibilities to customers
+  through contracts, its trust center or security page, and published user
+  entity responsibilities.
+owner: Head of Compliance
+frequency: Ongoing; Event-driven
+type: preventive
+status: operating
+labels:
+  - customers
+  - commitments
+  - trust-center
+maps:
+  soc2:
+    - CC2.2
+auditorTest: >-
+  Inspected the customer contract template, trust center or security page, and
+  published user entity responsibilities for communication of principal service
+  commitments, system boundaries, and customer responsibilities; confirmed
+  materials were current for the period.
+evidence:
+  - kind: document
+    title: Customer contract template, trust center page, published UECs
+    summary: >-
+      Fictitious customer-facing communication pack: contract exhibits, trust
+      center copy, and user entity responsibilities for the lab. (NIST SA-5
+      System Documentation — distribute documentation to external users.)
+    body: |
+      PRAEPARO AI, INC. — CUSTOMER COMMUNICATIONS (SAMPLE)
+
+      Contract exhibit: Security & availability commitments; customer duties
+      (identity hygiene, lawful content, subprocessors notice).
+
+      Trust center: system overview, boundary summary, status page link.
+      User entity responsibilities: published PDF / trust-center section.

@@ -1,0 +1,44 @@
+id: PM-1
+title: Governance Oversight
+nistFamily: PM
+language: >-
+  The entity maintains a board or governance committee under a charter that
+  defines independence from management and oversight responsibilities, including
+  accountability for the risk management program, and the committee meets at
+  least annually to review security, risk, and compliance matters. Risk
+  assessment results and risk register status are reported to the committee at
+  least annually.
+owner: Head of Compliance
+frequency: Annual (minimum)
+type: detective
+status: operating
+labels:
+  - governance
+  - oversight
+  - risk
+maps:
+  soc2:
+    - CC1.1
+    - CC3.1
+    - CC3.2
+auditorTest: >-
+  Inspected the committee charter for independence, oversight scope, and risk
+  program accountability; reviewed meeting minutes and attendance for at least
+  one security, risk, and compliance review in the period; and confirmed risk
+  assessment results and risk register status were reported to the committee.
+evidence:
+  - kind: document
+    title: Committee charter, meeting minutes, attendance records
+    summary: >-
+      Fictitious governance packet: charter excerpt, minutes, attendance, and
+      risk-reporting agenda item for the annual review.
+    body: |
+      PRAEPARO AI, INC. — SECURITY & COMPLIANCE COMMITTEE (SAMPLE)
+
+      Charter: Committee is independent of day-to-day management and oversees
+      security, privacy, compliance, and the risk management program.
+
+      Meeting: 2026-06-18
+      Attendees: Chair (independent), 2 directors, Head of Security (guest)
+      Topics: Risk assessment results, risk register status, control exceptions,
+      SOC 2 readiness, AI use policy.

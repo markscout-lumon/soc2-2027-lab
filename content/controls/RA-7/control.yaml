@@ -1,0 +1,37 @@
+id: RA-7
+title: Risk Treatment
+nistFamily: RA
+language: >-
+  The entity assigns a risk response (mitigate, accept, transfer, or avoid) to
+  each identified risk and documents treatment plans in a risk register with
+  owners, status, and residual risk. Management approves risk acceptances.
+owner: Head of Security
+frequency: Annual; Ongoing
+type: preventive
+status: operating
+labels:
+  - risk
+  - treatment
+  - register
+maps:
+  soc2:
+    - CC3.2
+auditorTest: >-
+  Inspected the risk register for assigned responses, owners, status, and
+  residual risk on sampled risks, and verified management approval for risk
+  acceptances in the period.
+evidence:
+  - kind: document
+    title: Risk register and approved risk acceptances
+    summary: >-
+      Fictitious risk register excerpt with treatment plans and a signed risk
+      acceptance for the lab.
+    body: |
+      PRAEPARO AI, INC. — RISK REGISTER (SAMPLE)
+
+      Risk                        Response    Owner     Residual  Status
+      --------------------------  ----------  --------  --------  --------
+      Credential stuffing         Mitigate    SecEng    Medium    In progress
+      Insider exfil (support)     Mitigate    Platform  Medium    Open
+      Vendor model data risk      Accept      CISO      Medium    Accepted*
+      * Acceptance approved: Head of Security, 2026-03-01

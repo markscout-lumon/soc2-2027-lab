@@ -1,0 +1,37 @@
+id: PS-8
+title: Sanctions and Violation Handling
+nistFamily: PS
+language: >-
+  The entity maintains a disciplinary policy that defines consequences for Code
+  of Conduct violations and investigates, documents, and resolves reported
+  violations.
+owner: People Operations
+frequency: Event-driven
+type: detective
+status: operating
+labels:
+  - conduct
+  - sanctions
+  - hr
+maps:
+  soc2:
+    - CC1.1
+auditorTest: >-
+  Inspected the disciplinary policy and, for any reported Code of Conduct
+  violations in the period, traced investigation intake, documentation, and
+  resolution in the case log or HR files.
+evidence:
+  - kind: document
+    title: Disciplinary policy and investigation log
+    summary: >-
+      Fictitious disciplinary policy excerpt and redacted investigation log
+      showing intake, owner, and closure for reported violations.
+    body: |
+      PRAEPARO AI, INC. — DISCIPLINARY POLICY EXCERPT (SAMPLE)
+
+      Violations of the Code of Conduct are investigated promptly. Outcomes may
+      include coaching, written warning, access removal, or termination.
+
+      Case log (redacted):
+      2026-03-02  AUP misuse report  Owner: HRBP  Status: Closed — warning
+      2026-09-14  Ethics hotline tip  Owner: Compliance  Status: Closed — unfounded

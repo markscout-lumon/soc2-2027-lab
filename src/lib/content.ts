@@ -5,18 +5,13 @@ import {
   CompanySchema,
   ControlSchema,
   CriteriaFileSchema,
-  EvidenceSchema,
-  PolicyMetaSchema,
-  RegoMetaSchema,
   ReportSectionSchema,
   type Company,
   type Control,
+  type ControlArtifact,
   type CriteriaCategory,
   type CriteriaFile,
   type Criterion,
-  type Evidence,
-  type PolicyMeta,
-  type RegoMeta,
   type ReportSection,
 } from "./schema";
 
@@ -33,6 +28,21 @@ function listYaml(dir: string): string[] {
     .readdirSync(dir)
     .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
     .map((f) => path.join(dir, f));
+}
+
+function nistFamilyFromId(id: string): string {
+  const match = /^([A-Z]{2})-/.exec(id);
+  return match?.[1] ?? id.split("-")[0] ?? id;
+}
+
+function resolveArtifactBody(
+  controlDir: string,
+  artifact: ControlArtifact,
+): ControlArtifact {
+  if (artifact.body || !artifact.path) return artifact;
+  const full = path.join(controlDir, artifact.path);
+  if (!fs.existsSync(full)) return artifact;
+  return { ...artifact, body: fs.readFileSync(full, "utf8") };
 }
 
 export function getCompany(): Company {
@@ -94,24 +104,51 @@ export function getAllCriteria(): Criterion[] {
   );
 }
 
+function loadControlFromDir(dir: string): Control | null {
+  const file = path.join(dir, "control.yaml");
+  if (!fs.existsSync(file)) return null;
+  const parsed = ControlSchema.parse(readYamlFile(file));
+  const evidence = parsed.evidence.map((item) =>
+    resolveArtifactBody(dir, item),
+  );
+  return {
+    ...parsed,
+    nistFamily: parsed.nistFamily ?? nistFamilyFromId(parsed.id),
+    evidence,
+  };
+}
+
+/** Controls live in content/controls/<ID>/control.yaml */
 export function getControls(): Control[] {
-  return listYaml(path.join(ROOT, "controls"))
-    .map((file) => ControlSchema.parse(readYamlFile(file)))
-    .sort((a, b) => a.id.localeCompare(b.id));
+  const root = path.join(ROOT, "controls");
+  if (!fs.existsSync(root)) return [];
+
+  const fromFolders = fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => loadControlFromDir(path.join(root, entry.name)))
+    .filter((control): control is Control => Boolean(control));
+
+  // Legacy flat YAML files (if any remain during migration).
+  const fromFlat = listYaml(root)
+    .map((file) => {
+      const parsed = ControlSchema.parse(readYamlFile(file));
+      return {
+        ...parsed,
+        nistFamily: parsed.nistFamily ?? nistFamilyFromId(parsed.id),
+      };
+    });
+
+  const byId = new Map<string, Control>();
+  for (const control of [...fromFlat, ...fromFolders]) {
+    byId.set(control.id, control);
+  }
+
+  return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
 export function getControl(id: string): Control | undefined {
   return getControls().find((c) => c.id === id);
-}
-
-export function getEvidence(): Evidence[] {
-  return listYaml(path.join(ROOT, "evidence"))
-    .map((file) => EvidenceSchema.parse(readYamlFile(file)))
-    .sort((a, b) => a.id.localeCompare(b.id));
-}
-
-export function getEvidenceById(id: string): Evidence | undefined {
-  return getEvidence().find((e) => e.id === id);
 }
 
 export function getReportSection(id: string): ReportSection {
@@ -120,45 +157,48 @@ export function getReportSection(id: string): ReportSection {
   );
 }
 
-export function getPolicies(): { policies: PolicyMeta[]; rego: RegoMeta[] } {
-  const index = readYamlFile<{ policies: unknown[]; rego: unknown[] }>(
-    path.join(ROOT, "policies", "index.yaml"),
-  );
-  return {
-    policies: index.policies.map((p) => PolicyMetaSchema.parse(p)),
-    rego: index.rego.map((r) => RegoMetaSchema.parse(r)),
-  };
-}
-
-export function readPolicyMarkdown(fileName: string): string {
-  return fs.readFileSync(path.join(ROOT, "policies", fileName), "utf8");
-}
-
-export function readRego(relativePath: string): string {
-  return fs.readFileSync(path.join(ROOT, "policies", relativePath), "utf8");
-}
-
 export function getSeriesList(): string[] {
   const { criteria } = getCriteria();
   return [...new Set(criteria.map((c) => c.series))];
+}
+
+export function getSeriesMeta(): { id: string; title: string; count: number }[] {
+  const { criteria } = getCriteria();
+  const map = new Map<string, { title: string; count: number }>();
+  for (const criterion of criteria) {
+    const existing = map.get(criterion.series);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(criterion.series, {
+        title: criterion.seriesTitle,
+        count: 1,
+      });
+    }
+  }
+  return [...map.entries()].map(([id, value]) => ({
+    id,
+    title: value.title,
+    count: value.count,
+  }));
 }
 
 export function controlsForCriterion(criterionId: string): Control[] {
   return getControls().filter((c) => c.maps.soc2.includes(criterionId));
 }
 
+export { evidenceKindsForControl } from "./control-utils";
+
 export function overviewStats() {
   const controls = getControls();
-  const evidenced = controls.filter((c) => (c.tests?.length ?? 0) > 0);
-  const deviations = evidenced.filter((c) =>
-    c.tests?.some((t) => t.result === "deviation"),
-  );
+  const withTest = controls.filter((c) => Boolean(c.auditorTest));
+  const withEvidence = controls.filter((c) => c.evidence.length > 0);
   const { criteria } = getCriteria();
   const covered = new Set(controls.flatMap((c) => c.maps.soc2));
   return {
     controlCount: controls.length,
-    evidencedCount: evidenced.length,
-    deviationCount: deviations.length,
+    evidencedCount: withEvidence.length,
+    testedCount: withTest.length,
     criterionCount: criteria.length,
     criteriaCovered: covered.size,
     operatingCount: controls.filter((c) => c.status === "operating").length,

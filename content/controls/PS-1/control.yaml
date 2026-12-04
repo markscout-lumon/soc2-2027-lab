@@ -1,0 +1,38 @@
+id: PS-1
+title: Code of Conduct
+nistFamily: PS
+language: >-
+  The entity documents a Code of Conduct that defines expectations for integrity
+  and ethical values and reviews the Code at least annually.
+owner: Head of Compliance
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - conduct
+  - policy
+  - hr
+maps:
+  soc2:
+    - CC1.1
+auditorTest: >-
+  Inspected the approved Code of Conduct, confirmed a documented review within
+  the examination period (or since the prior annual cycle), and verified version
+  history or change control for the policy document.
+evidence:
+  - kind: document
+    title: Approved Code of Conduct with version history and approval sign-off
+    summary: >-
+      Fictitious policy artifact showing the current Code of Conduct, version
+      history, and management approval record for the lab.
+    body: |
+      PRAEPARO AI, INC. — CODE OF CONDUCT (SAMPLE)
+
+      Version: 2026.1
+      Effective: 2026-01-15
+      Last reviewed: 2026-01-10
+      Approved by: COO
+
+      Personnel are expected to act with integrity and ethical conduct, protect
+      company and customer information, and report suspected violations through
+      designated channels.

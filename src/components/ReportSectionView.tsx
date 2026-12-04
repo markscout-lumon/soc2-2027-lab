@@ -3,14 +3,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Prose } from "@/components/Prose";
 import { getReportSection } from "@/lib/content";
 
-const ORDER = [
-  "cover",
-  "section-1",
-  "section-2",
-  "section-3",
-  "section-4",
-  "section-5",
-] as const;
+/** In-scope mock report sections for this lab. */
+const ORDER = ["section-3", "section-4"] as const;
 
 export function ReportSectionView({ id }: { id: (typeof ORDER)[number] }) {
   const section = getReportSection(id);
@@ -24,16 +18,23 @@ export function ReportSectionView({ id }: { id: (typeof ORDER)[number] }) {
       <article className="panel">
         <Prose source={section.body} />
       </article>
-      <nav className="panel" style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
+      <nav
+        className="panel"
+        style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}
+      >
         {prev ? (
-          <Link href={`/report/${prev}`}>← {getReportSection(prev).title}</Link>
+          <Link href={`/report/${prev}/`}>
+            ← {getReportSection(prev).title}
+          </Link>
         ) : (
-          <span />
+          <Link href="/report/">← Mock report</Link>
         )}
         {next ? (
-          <Link href={`/report/${next}`}>{getReportSection(next).title} →</Link>
+          <Link href={`/report/${next}/`}>
+            {getReportSection(next).title} →
+          </Link>
         ) : (
-          <span />
+          <Link href="/report/section-4/">Browse Section 4 tests →</Link>
         )}
       </nav>
     </div>

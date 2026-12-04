@@ -1,0 +1,39 @@
+id: PL-1
+title: Information Security Policies
+nistFamily: PL
+language: >-
+  The entity documents an information security policy set, with supporting
+  procedures for key processes, that management approves and reviews at least
+  annually; publishes the policies where personnel can access them; and notifies
+  personnel of significant updates.
+owner: Head of Security
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - policy
+  - communication
+maps:
+  soc2:
+    - CC2.1
+    - CC2.2
+auditorTest: >-
+  Inspected the approved information security policy set and supporting
+  procedures, confirmed annual review and approval, verified policies are
+  published in an accessible location, and inspected evidence of notification
+  for significant updates during the period.
+evidence:
+  - kind: document
+    title: Approved policy set with version history and review sign-off
+    summary: >-
+      Fictitious infosec policy index with version history, approval, and portal
+      publication note for the lab.
+    body: |
+      PRAEPARO AI, INC. — INFORMATION SECURITY POLICY SET (SAMPLE)
+
+      Policies: Access Control, Change Management, Incident Response, Acceptable
+      Use, Data Classification (supporting procedures linked).
+
+      Version: 2026.1 | Approved: Head of Security / COO | Reviewed: 2026-01-20
+      Published: https://intranet.praeparo.example/policies
+      Last significant-update notice: 2026-01-21 (all-hands + Slack #security)

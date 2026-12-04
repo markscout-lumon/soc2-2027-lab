@@ -1,21 +1,16 @@
 import Link from "next/link";
-import { EvidenceDropdown } from "@/components/EvidenceDropdown";
 import { PageHeader } from "@/components/PageHeader";
-import { getEvidence } from "@/lib/content";
 
-export default function EvidencePage() {
-  const evidence = getEvidence();
-
+export default function EvidenceRemovedPage() {
   return (
     <div className="stack">
       <PageHeader
-        title="Evidence catalog"
-        description="Artifacts collected for fully evidenced controls — Terraform plans, GitHub approvals, MCP logs, and hashed objects."
+        title="Evidence tab removed"
+        description="Evidence now lives on each mapped control under Testing Criterion (documents, Terraform, Rego, and related artifacts)."
       />
-      <EvidenceDropdown items={evidence} />
-      <p className="muted text-sm">
-        Evidence is linked from individual <Link href="/controls">controls</Link> and{" "}
-        <Link href="/report/section-4">Section 4</Link>.
+      <p className="panel" style={{ margin: 0 }}>
+        Start with <Link href="/testing/CC1/">CC1</Link> (seed controls under CC1.1) or
+        the <Link href="/controls/">control library</Link>.
       </p>
     </div>
   );

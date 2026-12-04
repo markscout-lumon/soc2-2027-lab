@@ -1,0 +1,36 @@
+id: RA-1
+title: Risk Management Policy
+nistFamily: RA
+language: >-
+  The entity documents a risk management policy that defines the program's
+  goals, scope, methodology, and alignment with system objectives, including
+  risk appetite and tolerance approved by senior leadership. Management
+  approves the policy and reviews it at least annually.
+owner: Head of Security
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - risk
+  - policy
+maps:
+  soc2:
+    - CC3.1
+auditorTest: >-
+  Inspected the approved risk management policy for goals, scope, methodology,
+  alignment with system objectives, and defined risk appetite/tolerance;
+  confirmed senior leadership approval and an annual review in the period.
+evidence:
+  - kind: document
+    title: Approved risk management policy with risk tolerance and review sign-off
+    summary: >-
+      Fictitious risk management policy excerpt with appetite/tolerance,
+      version history, and annual review approval for the lab.
+    body: |
+      PRAEPARO AI, INC. — RISK MANAGEMENT POLICY (SAMPLE)
+
+      Scope: In-scope SaaS system and supporting processes
+      Methodology: Identify → assess (likelihood × impact) → treat → monitor
+      Risk tolerance: defined by severity bands; High+ requires exec acceptance
+
+      Version: 2026.1 | Approved: CEO / Head of Security | Reviewed: 2026-02-10

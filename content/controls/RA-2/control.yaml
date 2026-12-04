@@ -1,0 +1,37 @@
+id: RA-2
+title: Data Classification
+nistFamily: RA
+language: >-
+  The entity maintains a data classification policy that defines classification
+  levels and handling requirements, and classifies data accordingly.
+owner: Head of Security
+frequency: Annual
+type: preventive
+status: operating
+labels:
+  - data
+  - classification
+  - policy
+maps:
+  soc2:
+    - CC2.1
+auditorTest: >-
+  Inspected the approved data classification policy (security categorization /
+  handling levels) and sampled the data inventory to confirm classifications are
+  assigned consistent with the policy.
+evidence:
+  - kind: document
+    title: Approved classification policy and data inventory with classifications
+    summary: >-
+      Fictitious classification policy excerpt and data inventory rows with
+      assigned classification levels for the lab.
+    body: |
+      PRAEPARO AI, INC. — DATA CLASSIFICATION (SAMPLE)
+
+      Levels: Public | Internal | Confidential | Restricted
+      Policy reviewed: 2026-03-01 | Approved: Head of Security
+
+      Data inventory (sample):
+      Customer content     Restricted    encrypted at rest/in transit
+      Billing metadata     Confidential  limited finance + support
+      Marketing site copy  Public        CDN
